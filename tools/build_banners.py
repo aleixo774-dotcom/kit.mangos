@@ -193,7 +193,7 @@ PECAS = {
     "banner-3-portfolio": portfolio(),
 }
 
-if __name__ == "__main__" and not os.environ.get("WIND"):
+if __name__ == "__main__" and not os.environ.get("WIND") and not os.environ.get("BANNER"):
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path=os.environ.get("CHROMIUM") or None, args=["--no-sandbox"])
         pg = b.new_page(viewport={"width": W, "height": H}, device_scale_factor=1)
@@ -380,3 +380,98 @@ WIND_ALT = {"windbanner-A-minimalista": alt_minimalista, "windbanner-B-profissio
 if __name__ == "__main__" and os.environ.get("WIND") == "alt":
     WIND = {k: f() for k, f in WIND_ALT.items()}
     render_wind()
+
+
+# ============ BANNER 2:3 · conceitos com todos os produtos ============
+LEGAL = ("Todo crédito sujeito a análise e aprovação da instituição financeira; seguros e consórcio, às regras das seguradoras e administradoras. "
+         "Taxas, prazos e condições definidos pelas instituições e confirmados antes da contratação.")
+
+
+def _cta(bg, tx, msg, qrcor, fone_fs=104):
+    return (f'<div class="cta" style="background:{bg};color:{tx}"><div class="t"><div class="k">Fale com a gente no WhatsApp</div>'
+            f'<div class="n" style="font-size:{fone_fs}px">{FONE}</div><div class="z">{SITE}</div></div>'
+            f'<div><div class="qr">{qr(msg, qrcor)}</div><div class="qrl">Escaneie e<br>fale com a gente</div></div></div>')
+
+
+def ban_minimalista():
+    linhas = "".join(
+        f'<div style="display:flex;align-items:center;gap:44px;padding:44px 0;border-top:3px solid #E4E4EC">'
+        f'<i style="width:36px;height:36px;border-radius:50%;background:{ROSA};flex:none"></i>'
+        f'<div style="font-weight:800;font-size:72px;letter-spacing:-.03em;color:{AZUL};line-height:1">{n}{" "+c if c else ""}</div>'
+        f'<div style="flex:1"></div><div style="font-weight:600;font-size:36px;color:#4D4D6E;text-align:right;line-height:1.2">{s}</div></div>'
+        for _, n, c, s in PROD)
+    a = ring(W*1.0, H*0.08, 900, AZUL, .06, bw=4) + ring(W*1.0, H*0.08, 1300, AZUL, .04, bw=4)
+    corpo = f"""<div class="c" style="color:{AZUL}">
+  {_logo('azul', 900)}
+  <div style="font-weight:800;font-size:150px;letter-spacing:-.04em;line-height:.98;margin-top:100px">você acredita,<br><span style="color:{ROSA}">a gente realiza!</span></div>
+  <div style="margin-top:90px;border-bottom:3px solid #E4E4EC">{linhas}</div>
+  <div style="flex:1"></div>
+  {_cta(ROSA, BRANCO, "Olá! Vi o banner da Mangos e quero conhecer as soluções.", AZUL)}
+  <div style="margin-top:36px;font-weight:600;font-size:30px;color:#4D4D6E">{END} · {INSTA}</div>
+  <div style="margin-top:12px;font-size:24px;line-height:1.4;color:#4D4D6E">{LEGAL}</div>
+</div>"""
+    return pagina(corpo, BRANCO, a)
+
+
+def ban_profissional():
+    linhas = "".join(
+        f'<div style="display:flex;align-items:baseline;gap:40px;padding:34px 0;border-top:2px solid rgba(255,255,255,.2)">'
+        f'<span style="font-weight:800;font-size:44px;color:{LIMA};width:80px;flex:none">0{i+1}</span>'
+        f'<div style="font-weight:800;font-size:68px;letter-spacing:-.03em;line-height:1">{n}{" "+c if c else ""}</div>'
+        f'<div style="flex:1"></div><div style="font-weight:600;font-size:34px;color:#AEB0CF;text-align:right">{s}</div></div>'
+        for i, (_, n, c, s) in enumerate(PROD))
+    corpo = f"""<div class="c" style="color:{BRANCO}">
+  {_logo('branco', 900)}
+  <div style="font-weight:800;font-size:150px;letter-spacing:-.04em;line-height:1;margin-top:110px">Crédito, seguros<br><span style="color:{LIMA}">e consórcio.</span></div>
+  <div style="font-weight:600;font-size:48px;color:#E7E7F3;margin-top:36px">Atendimento digital e presencial.</div>
+  <div style="margin-top:80px;border-bottom:2px solid rgba(255,255,255,.2)">{linhas}</div>
+  <div style="flex:1"></div>
+  {_cta(ROSA, BRANCO, "Olá! Vi o banner da Mangos e quero conhecer as soluções.", AZUL)}
+  <div style="margin-top:36px;font-weight:600;font-size:30px">{END} · {INSTA}</div>
+  <div style="margin-top:12px;font-size:24px;line-height:1.4;opacity:.8">{LEGAL}</div>
+</div>"""
+    return pagina(corpo, AZUL, aneis("azul"))
+
+
+def ban_ludico():
+    cores = [(BRANCO, AZUL, ROSA), (AZUL, BRANCO, LIMA), (LIMA, AZUL, ROSA), (BRANCO, AZUL, ROSA), (AZUL, BRANCO, LIMA)]
+    d = 500
+    pos = [(150, 610), (950, 610), (550, 970), (150, 1330), (950, 1330)]
+    b = ""
+    for (i, n, c, s), (bg, tx, icc), (x, y) in zip(PROD, cores, pos):
+        t = n if not c else f"{n}<br>{c}"
+        b += (f'<div style="position:absolute;left:{x}px;top:{y}px;width:{d}px;height:{d}px;border-radius:50%;background:{bg};color:{tx};'
+              f'display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;'
+              f'box-shadow:0 20px 50px rgba(1,1,70,.22)"><div style="width:92px;height:92px">{ic(i, icc, 1.9)}</div>'
+              f'<div style="font-weight:800;font-size:50px;letter-spacing:-.03em;line-height:1.02">{t}</div>'
+              f'<div style="font-weight:600;font-size:27px;line-height:1.25;max-width:370px;opacity:.9">{s}</div></div>')
+    a = (ring(W*0.04, H*0.12, 800, BRANCO, .14, bw=4) + ring(W*0.04, H*0.12, 1200, BRANCO, .08, bw=4)
+         + ring(W*0.97, H*0.55, 900, BRANCO, .12, True, 4, dot=(200, LIMA, 40)))
+    corpo = f"""<div class="c" style="color:{BRANCO}">
+  {_logo('branco', 900)}
+  <div style="font-weight:800;font-size:100px;letter-spacing:-.04em;line-height:1;margin-top:50px">você acredita,<br><span style="color:{LIMA}">a gente realiza!</span></div>
+</div>
+<div style="position:absolute;inset:0;z-index:3">{b}</div>
+<div class="c" style="z-index:4;justify-content:flex-end">
+  <div style="background:{AZUL};color:{BRANCO};border-radius:56px;padding:40px 64px;display:flex;align-items:center;justify-content:space-between;gap:40px">
+    <div><div style="font-weight:800;font-size:60px;letter-spacing:-.02em;color:{LIMA}">Fale com a gente!</div>
+    <div style="font-weight:800;font-size:104px;letter-spacing:-.03em;line-height:1.05;white-space:nowrap">{FONE}</div>
+    <div style="font-weight:600;font-size:36px">{SITE} · {INSTA}</div></div>
+  </div>
+  <div style="margin-top:22px;font-size:23px;line-height:1.4;opacity:.9">{LEGAL}</div>
+</div>"""
+    return pagina(corpo, ROSA, a)
+
+
+BAN_ALT = {"banner-A-minimalista": ban_minimalista, "banner-B-profissional": ban_profissional, "banner-C-ludico": ban_ludico}
+if __name__ == "__main__" and os.environ.get("BANNER") == "alt":
+    with sync_playwright() as p:
+        b = p.chromium.launch(executable_path=os.environ.get("CHROMIUM") or None, args=["--no-sandbox"])
+        pg = b.new_page(viewport={"width": W, "height": H}, device_scale_factor=1)
+        for nome, f in BAN_ALT.items():
+            pg.set_content(f()); pg.evaluate("document.fonts.ready")
+            pg.wait_for_function("document.fonts.status==='loaded'"); pg.wait_for_timeout(600)
+            pg.screenshot(path=f"{OUT}/{nome}.png")
+            pg.pdf(path=f"{OUT}/{nome}.pdf", width=f"{W}px", height=f"{H}px", print_background=True, page_ranges="1")
+            print("ok", nome)
+        b.close()
