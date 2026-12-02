@@ -25,6 +25,7 @@ mangosassessoria.com.br
 CONTEÚDO
 - logos/    Logos em PNG sem fundo (2000 e 1000 px) e SVG, nas cores azul, rosa, branca e verde
 - simbolo/  Símbolo "m·" em PNG e SVG
+- ia/       Prompts de marca e checklist para materiais criados com IA
 - Guia-rapido-Mangos.pdf   Regras de uso, cores e exemplos do que não fazer
 
 CORES OFICIAIS
@@ -36,6 +37,8 @@ REGRAS ESSENCIAIS
 - Logo azul e rosa: fundos claros. Logo branca: fundos escuros e rosa. Logo verde: fundos escuros e, em peças grandes, rosa.
 - Deixe ao redor da logo uma área livre do tamanho do ponto final. Tamanho mínimo: 90 px (digital) e 20 mm (impresso).
 - Texto sobre verde-limão: azul-escuro #010146.
+- Slogan sempre assim: "você acredita, a gente realiza!" (você em minúsculo).
+- IA: nunca deixe a IA desenhar a logo; insira o arquivo oficial. Use o prompt da pasta ia/ e revise o material.
 
 APROVAÇÃO
 O uso da marca por terceiros é autorizado mediante aprovação prévia.
@@ -48,5 +51,6 @@ with zipfile.ZipFile(zp, "w", zipfile.ZIP_DEFLATED) as z:
         z.write(f"{A}/logos/mangos-logo-{cor}.svg", f"logos/mangos-logo-{cor}.svg")
     for f in ("simbolo-mangos-1024.png", "simbolo-mangos-512.png", "simbolo-mangos.svg"):
         z.write(f"{A}/simbolo/{f}", f"simbolo/{f}")
+    z.write(f"{A}/ia/mangos-prompt-ia.txt", "ia/Prompts-IA-Mangos.txt")
     z.write(PDF, "Guia-rapido-Mangos.pdf"); z.writestr("LEIA-ME.txt", LEIAME)
 print("gerado:", os.path.getsize(PDF)//1024, "KB (pdf) ·", os.path.getsize(zp)//1024, "KB (zip)")
