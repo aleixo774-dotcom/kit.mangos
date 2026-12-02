@@ -276,5 +276,107 @@ def render_wind():
         b.close()
 
 
-if __name__ == "__main__" and os.environ.get("WIND"):
+if __name__ == "__main__" and os.environ.get("WIND") == "1":
+    render_wind()
+
+
+# ============ WINDBANNER · conceitos com todos os produtos ============
+PROD = [("maleta", "Consignado", "CLT", "Carteira assinada"),
+        ("pessoa", "Consignado", "INSS", "Aposentados e pensionistas"),
+        ("calendario", "Antecipação", "FGTS", "Saque-aniversário"),
+        ("casa", "Consórcio", "", "Imóvel, veículo ou serviço"),
+        ("escudo", "Seguros", "", "Auto, vida, residência, empresa")]
+ALTCSS = WCSS.replace(".c{position:absolute;inset:0;padding:120px 80px 110px 110px", ".c{position:absolute;inset:0;padding:130px 80px 110px 110px")
+FAIXA = ('<div style="position:absolute;left:0;right:0;top:0;height:16px;z-index:5;background:linear-gradient(90deg,'
+         '#db0063,#ff6b35 25%,#ffbe00 50%,#b7fe00 75%,#010146)"></div>')
+
+
+def _doc(bg, aneis_html, corpo):
+    return (f'<html><head><meta charset="utf-8">{FONT}<style>{ALTCSS}body{{background:{bg}}}</style></head><body>'
+            f'<div class="a">{aneis_html}</div>{FAIXA}{corpo}</body></html>')
+
+
+def _logo(cor, w):
+    return f"<img src='{b64(f'{A}/logos/mangos-assinatura-assessoria-financeira-e-seguros-{cor}-2000.png')}' style='width:{w}px;display:block'>"
+
+
+def alt_minimalista():
+    linhas = "".join(
+        f'<div style="display:flex;align-items:center;gap:44px;padding:66px 0;border-top:3px solid #E4E4EC">'
+        f'<i style="width:34px;height:34px;border-radius:50%;background:{ROSA};flex:none"></i>'
+        f'<div><div style="font-weight:800;font-size:68px;letter-spacing:-.03em;line-height:1;color:{AZUL}">{n}{" "+c if c else ""}</div>'
+        f'<div style="font-weight:600;font-size:36px;color:#4D4D6E;margin-top:12px">{s}</div></div></div>'
+        for _, n, c, s in PROD)
+    a = ring(WW*1.0, WH*0.10, 900, AZUL, .06, bw=5) + ring(WW*1.0, WH*0.10, 1300, AZUL, .04, bw=5)
+    corpo = f"""<div class="c" style="color:{AZUL}">
+  {_logo('azul', 680)}
+  <div style="font-weight:800;font-size:118px;letter-spacing:-.04em;line-height:.98;margin-top:200px">você acredita,<br><span style="color:{ROSA}">a gente<br>realiza!</span></div>
+  <div style="margin-top:150px;border-bottom:3px solid #E4E4EC">{linhas}</div>
+  <div style="flex:1"></div>
+  <div style="font-weight:600;font-size:40px;color:#4D4D6E">Fale com a gente</div>
+  <div style="font-weight:800;font-size:92px;letter-spacing:-.04em;margin-top:6px;white-space:nowrap">{FONE}</div>
+  <div style="font-weight:700;font-size:38px;color:{ROSA};margin-top:12px">{SITE}</div>
+</div>"""
+    return _doc(BRANCO, a, corpo)
+
+
+def alt_profissional():
+    linhas = "".join(
+        f'<div style="display:flex;align-items:baseline;gap:36px;padding:74px 0;border-top:2px solid rgba(255,255,255,.2)">'
+        f'<span style="font-weight:800;font-size:40px;color:{LIMA};width:70px;flex:none">0{i+1}</span>'
+        f'<div><div style="font-weight:800;font-size:64px;letter-spacing:-.03em;line-height:1.02">{n}{" "+c if c else ""}</div>'
+        f'<div style="font-weight:600;font-size:34px;color:#AEB0CF;margin-top:10px">{s}</div></div></div>'
+        for i, (_, n, c, s) in enumerate(PROD))
+    a = "".join(ring(WW*1.0, WH*0.16, d, BRANCO, op, bw=5) for d, op in ((800, .09), (1250, .06), (1700, .04)))
+    a += ring(WW*1.0, WH*0.16, 1020, LIMA, .4, True, 5, dot=(-112, ROSA, 42))
+    corpo = f"""<div class="c" style="color:{BRANCO}">
+  {_logo('branco', 700)}
+  <div style="font-weight:800;font-size:112px;letter-spacing:-.04em;line-height:1;margin-top:190px">Crédito,<br>seguros e<br><span style="color:{LIMA}">consórcio.</span></div>
+  <div style="font-weight:600;font-size:44px;color:#E7E7F3;margin-top:44px;line-height:1.3">Atendimento digital e presencial.</div>
+  <div style="margin-top:120px;border-bottom:2px solid rgba(255,255,255,.2)">{linhas}</div>
+  <div style="flex:1"></div>
+  <div style="background:{ROSA};border-radius:60px;padding:54px 48px 50px">
+    <div style="font-weight:700;font-size:44px">Fale com a gente</div>
+    <div style="font-weight:800;font-size:82px;letter-spacing:-.04em;margin-top:8px;white-space:nowrap">{FONE}</div>
+    <div style="font-weight:600;font-size:36px;margin-top:10px">{SITE}</div>
+  </div>
+</div>"""
+    return _doc(AZUL, a, corpo)
+
+
+def alt_ludico():
+    cores = [(BRANCO, AZUL, ROSA), (AZUL, BRANCO, LIMA), (LIMA, AZUL, ROSA), (BRANCO, AZUL, ROSA), (AZUL, BRANCO, LIMA)]
+    d = 500
+    pos = [40, 300, 40, 300, 60]   # deslocamento horizontal em zigue-zague (bolhas encostando)
+    bolhas = ""
+    top0 = 700
+    for k, ((i, n, c, s), (bg, tx, ic_c)) in enumerate(zip(PROD, cores)):
+        x = pos[k]; y = top0 + k*385
+        titulo = n if not c else f"{n}<br>{c}"
+        bolhas += (f'<div style="position:absolute;left:{x}px;top:{y}px;width:{d}px;height:{d}px;border-radius:50%;background:{bg};color:{tx};'
+                   f'display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;'
+                   f'box-shadow:0 20px 50px rgba(1,1,70,.22)"><div style="width:96px;height:96px">{ic(i, ic_c, 1.9)}</div>'
+                   f'<div style="font-weight:800;font-size:50px;letter-spacing:-.03em;line-height:1.02">{titulo}</div>'
+                   f'<div style="font-weight:600;font-size:26px;line-height:1.25;max-width:360px;opacity:.9">{s}</div></div>')
+    a = (ring(WW*0.05, WH*0.14, 700, BRANCO, .14, bw=5) + ring(WW*0.05, WH*0.14, 1050, BRANCO, .09, bw=5)
+         + ring(WW*0.95, WH*0.62, 900, BRANCO, .12, True, 5, dot=(200, LIMA, 44)))
+    corpo = f"""<div class="c" style="color:{BRANCO}">
+  {_logo('branco', 680)}
+  <div style="font-weight:800;font-size:80px;letter-spacing:-.04em;line-height:1;margin-top:90px">você acredita,<br><span style="color:{LIMA}">a gente realiza!</span></div>
+</div>
+<div style="position:absolute;inset:0;z-index:3">{bolhas}</div>
+<div class="c" style="z-index:4;justify-content:flex-end;color:{BRANCO};padding-bottom:100px">
+  <div style="background:{AZUL};border-radius:60px;padding:50px 48px 46px">
+    <div style="font-weight:800;font-size:54px;letter-spacing:-.02em;color:{LIMA}">Fale com a gente!</div>
+    <div style="font-weight:800;font-size:82px;letter-spacing:-.04em;margin-top:8px;white-space:nowrap">{FONE}</div>
+    <div style="font-weight:600;font-size:36px;margin-top:8px">{SITE}</div>
+  </div>
+</div>"""
+    return _doc(ROSA, a, corpo)
+
+
+WIND_ALT = {"windbanner-A-minimalista": alt_minimalista, "windbanner-B-profissional": alt_profissional,
+            "windbanner-C-ludico": alt_ludico}
+if __name__ == "__main__" and os.environ.get("WIND") == "alt":
+    WIND = {k: f() for k, f in WIND_ALT.items()}
     render_wind()
