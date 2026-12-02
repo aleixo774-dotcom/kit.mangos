@@ -193,7 +193,7 @@ PECAS = {
     "banner-3-portfolio": portfolio(),
 }
 
-if __name__ == "__main__":
+if __name__ == "__main__" and not os.environ.get("WIND"):
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path=os.environ.get("CHROMIUM") or None, args=["--no-sandbox"])
         pg = b.new_page(viewport={"width": W, "height": H}, device_scale_factor=1)
@@ -206,3 +206,75 @@ if __name__ == "__main__":
             pg.pdf(path=f"{OUT}/{nome}.pdf", width=f"{W}px", height=f"{H}px", print_background=True, page_ranges="1")
             print("ok", nome)
         b.close()
+
+
+# ======================= WINDBANNER (bandeira de vento) =======================
+# Faixa vertical 900x3360 (~1:3,7, ex.: 75 x 280 cm). Lida de longe e de passagem:
+# poucas palavras, uma palavra gigante, telefone enorme, sem QR (não lê a metros de distância).
+WW, WH = 900, 3360
+WCSS = """*{margin:0;box-sizing:border-box}html,body{width:900px;height:3360px}
+body{font-family:Montserrat,sans-serif;position:relative;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.a{position:absolute;inset:0;overflow:hidden}
+.c{position:absolute;inset:0;padding:120px 80px 110px 110px;display:flex;flex-direction:column;z-index:2}
+h1,.g{font-weight:800;letter-spacing:-.04em;line-height:.95}
+.li{display:flex;align-items:center;gap:34px;font-weight:700;font-size:60px;line-height:1.15}
+.li svg{width:112px;height:112px;flex:none}
+"""
+
+
+def wind(palavra, fsz, cima, baixo, tema, hs=124):
+    if tema == "azul":
+        bg, tx, dest, caixa, caixa_tx, ic_c = AZUL, BRANCO, LIMA, ROSA, BRANCO, LIMA
+    else:
+        bg, tx, dest, caixa, caixa_tx, ic_c = ROSA, BRANCO, LIMA, AZUL, BRANCO, LIMA
+    logo = b64(f"{A}/logos/mangos-assinatura-assessoria-financeira-e-seguros-branco-2000.png")
+    lis = "".join(f'<div class="li">{ic(i, ic_c)}<span>{t}</span></div>' for i, t in
+                  (("etiqueta", "Sem taxa para<br>liberar crédito"), ("telas", "Atendimento<br>digital e presencial"),
+                   ("raio", "Resposta rápida")))
+    a = ""
+    for d, op in ((900, .10), (1400, .07), (1900, .05)):
+        a += ring(WW*0.98, WH*0.30, d, BRANCO, op, bw=5)
+    a += ring(WW*0.98, WH*0.30, 1150, LIMA, .45, True, 5, dot=(-100, LIMA if tema == "rosa" else ROSA, 44))
+    a += ring(WW*0.0, WH*0.72, 800, BRANCO, .09, bw=5)
+    corpo = f"""<div class="c" style="color:{tx}">
+  <img src="{b64(f'{A}/logos/mangos-assinatura-assessoria-financeira-e-seguros-branco-2000.png')}" style="width:700px;display:block">
+  <div style="font-weight:800;font-size:104px;letter-spacing:-.02em;margin-top:190px;line-height:1">{cima}</div>
+  <div class="g" style="font-size:{fsz}px;color:{dest};margin-top:10px">{palavra}</div>
+  <h1 style="font-size:{hs}px;margin-top:56px;letter-spacing:-.03em;line-height:1.02">{baixo}</h1>
+  <div style="display:flex;flex-direction:column;gap:64px;margin-top:190px">{lis}</div>
+  <div style="flex:1"></div>
+  <div style="background:{caixa};color:{caixa_tx};border-radius:64px;padding:60px 48px 56px">
+    <div style="font-weight:800;font-size:76px;letter-spacing:-.02em;line-height:1.05">Entre e fale<br>com a gente!</div>
+    <div style="display:flex;align-items:center;gap:22px;margin-top:34px;font-weight:600;font-size:38px">
+      <svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span>WhatsApp e telefone</span></div>
+    <div style="font-weight:800;font-size:82px;letter-spacing:-.04em;margin-top:14px;white-space:nowrap">{FONE}</div>
+  </div>
+  <div style="margin-top:56px;font-weight:800;font-size:44px;line-height:1.2;letter-spacing:-.01em">você acredita,<br>a gente realiza!</div>
+  <div style="margin-top:22px;font-weight:600;font-size:32px;opacity:.85">{SITE}</div>
+</div>"""
+    return (f'<html><head><meta charset="utf-8">{FONT}<style>{WCSS}body{{background:{bg}}}</style></head><body>'
+            f'<div class="a">{a}</div><div style="position:absolute;left:0;right:0;top:0;height:16px;z-index:5;'
+            f'background:linear-gradient(90deg,#db0063,#ff6b35 25%,#ffbe00 50%,#b7fe00 75%,#010146)"></div>{corpo}</body></html>')
+
+
+WIND = {
+    "windbanner-1-consignado-clt": wind("CLT", 400, "Consignado", "Carteira<br>assinada?<br>Peça o seu.", "azul"),
+    "windbanner-2-consignado-inss": wind("INSS", 300, "Consignado", "Aposentado?<br>Pensionista?<br>Peça o seu.", "rosa", hs=100),
+}
+
+
+def render_wind():
+    with sync_playwright() as p:
+        b = p.chromium.launch(executable_path=os.environ.get("CHROMIUM") or None, args=["--no-sandbox"])
+        pg = b.new_page(viewport={"width": WW, "height": WH}, device_scale_factor=1)
+        for nome, html in WIND.items():
+            pg.set_content(html); pg.evaluate("document.fonts.ready")
+            pg.wait_for_function("document.fonts.status==='loaded'"); pg.wait_for_timeout(600)
+            pg.screenshot(path=f"{OUT}/{nome}.png")
+            pg.pdf(path=f"{OUT}/{nome}.pdf", width=f"{WW}px", height=f"{WH}px", print_background=True, page_ranges="1")
+            print("ok", nome)
+        b.close()
+
+
+if __name__ == "__main__" and os.environ.get("WIND"):
+    render_wind()
