@@ -10,7 +10,7 @@
 
 <script>(function(){try{var M={"quem-somos":"marca","logos":"logos","favicon":"favicon","foto-de-perfil":"perfil","redes-sociais":"redes","cores":"cores","modo-escuro":"escuro","tipografia":"tipografia","uniformes":"uniformes","uso-da-marca":"uso","uso-com-ia":"ia","contato":"contato"},d=document.documentElement,q=new URLSearchParams(location.search).get("ver"),h=location.hash.slice(1);
 if(q==="tudo")d.setAttribute("data-all","1");
-else if(q&&M[q])d.setAttribute("data-foco",M[q]);
+else if(q&&M[q]){d.setAttribute("data-foco",M[q]);if(new URLSearchParams(location.search).get("solo")==="1")d.setAttribute("data-solo","1")}
 else if(h&&innerWidth<900){for(var k in M){if(M[k]===h){d.setAttribute("data-foco",h);break}}}
 }catch(e){}})();</script>
 <link rel="icon" href="assets/favicon/favicon.ico" sizes="48x48">
@@ -565,6 +565,11 @@ html[data-foco="contato"] main>section:not(#contato){display:none}
 .bt .cap b{color:var(--pink)}
 .bt .cap b::before{content:"✕ NÃO USAR · ";font-weight:900;letter-spacing:.02em}
 .bt .cap small{color:#6b3a4e}
+
+/* link de envio (solo): só aquela parte, sem caminho para o resto do kit */
+html[data-solo] .hdr .nav,html[data-solo] .hamb,html[data-solo] .drawer,html[data-solo] .btn-dl,html[data-solo] .fb-back,html[data-solo] .ftr .btn,html[data-solo] .shr{display:none!important}
+html[data-solo] .logo{pointer-events:none;cursor:default}
+html[data-solo] .fb-title{padding-left:4px}
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);background:var(--navy);color:#fff;padding:12px 20px;border-radius:12px;font-weight:700;font-size:.85rem;opacity:0;pointer-events:none;transition:.3s var(--ease);z-index:80;box-shadow:0 14px 40px -10px rgba(1,1,70,.5)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media(max-width:560px){section{padding:56px 0}.type-hero{padding:28px 22px}.about .big{padding:26px 22px}}
@@ -1402,8 +1407,10 @@ Entregue 3 opções curtas e aponte qualquer informação que eu preciso confirm
   if(foco){
     document.title=NOME[foco]+' · Kit de Marca Mangos';
     var ft=document.querySelector('.fb-title');if(ft)ft.textContent=NOME[foco];
-    document.querySelectorAll('a[href^="#"]').forEach(function(a){var id=a.getAttribute('href').slice(1);if(SLUG[id])a.setAttribute('href','?ver='+SLUG[id])});
-    var lg=document.querySelector('.logo');if(lg)lg.setAttribute('href','./');
+    var solo=document.documentElement.hasAttribute('data-solo');
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){var id=a.getAttribute('href').slice(1);if(SLUG[id]){if(solo){a.removeAttribute('href');a.style.display='none'}else a.setAttribute('href','?ver='+SLUG[id])}});
+    var lg=document.querySelector('.logo');if(lg){if(solo)lg.removeAttribute('href');else lg.setAttribute('href','./')}
+    if(solo)document.querySelectorAll('main section .ey').forEach(function(e){e.textContent=e.textContent.replace(/^\d+\s·\s/,'')});
     scrollTo(0,0);
   }
   secs.forEach(function(sc){

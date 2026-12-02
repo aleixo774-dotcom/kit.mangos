@@ -28,9 +28,9 @@ for slug, (t, d) in PAGINAS.items():
 <meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(d)}">
 <meta property="og:url" content="{DOM}/{slug}/"><meta property="og:image" content="{DOM}/assets/social/og-kit-1200x630.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<meta http-equiv="refresh" content="0;url=../?ver={slug}"><script>location.replace("../?ver={slug}")</script>
+<meta http-equiv="refresh" content="0;url=../?ver={slug}&amp;solo=1"><script>location.replace("../?ver={slug}&solo=1")</script>
 <style>body{{margin:0;min-height:100vh;display:grid;place-items:center;background:#010146;color:#fff;font:600 16px/1.5 Montserrat,system-ui,sans-serif;text-align:center}}a{{color:#b7fe00}}</style>
-</head><body><p>Abrindo <b>{e(t)}</b>…<br><a href="../?ver={slug}">Toque aqui se não abrir</a></p></body></html>
+</head><body><p>Abrindo <b>{e(t)}</b>…<br><a href="../?ver={slug}&amp;solo=1">Toque aqui se não abrir</a></p></body></html>
 '''
     os.makedirs(f"{R}/{slug}", exist_ok=True)
     open(f"{R}/{slug}/index.html", "w", encoding="utf-8").write(pg)
