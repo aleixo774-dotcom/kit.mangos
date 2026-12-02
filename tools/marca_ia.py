@@ -4,7 +4,7 @@ import json, os
 
 PROMPT_MESTRE = """CONTEXTO DA MARCA
 Você vai criar materiais para a Mangos, correspondente bancário e corretora de seguros de Batatais/SP, com atendimento em todo o Brasil.
-Slogan, exatamente assim: "você acredita, a gente realiza!" (primeira palavra em minúscula, com exclamação).
+Slogan, exatamente assim: "você acredita, a gente realiza!" (sempre "você" em minúsculo, mesmo no início de frase, título ou imagem; com exclamação no final).
 Tom de voz: humano, transparente, próximo e positivo, sem exagero. Frases curtas; use "você" em vez de "o cliente".
 Nunca prometa aprovação garantida, taxas, prazos ou coberturas (dependem da instituição ou da seguradora). Não invente números, depoimentos, taxas, selos, endereços ou telefones.
 
@@ -63,7 +63,7 @@ CHECKLIST = [
     ("O verde-limão está só em fundo escuro (ou no rosa, em logo grande)?", "Nunca em fundo branco ou claro."),
     ("O texto tem contraste suficiente?", "Normal 4,5:1; grande 3:1. Texto sobre verde é azul-escuro."),
     ("Todo texto da imagem está correto, sem letras trocadas?", "Leia palavra por palavra. A IA costuma errar acentos e letras."),
-    ("O slogan está exatamente como \"você acredita, a gente realiza!\"?", "Sem alterar palavras."),
+    ("O slogan está exatamente como \"você acredita, a gente realiza!\"?", "Sempre \"você\" minúsculo, mesmo no início de título ou imagem. Sem alterar palavras."),
     ("Contatos, CNPJ e SUSEP estão iguais aos oficiais?", "Se a IA \"completou\" algum número, apague e copie do kit."),
     ("Não há promessa de aprovação, taxa, prazo ou cobertura?", "Peças de crédito e seguro precisam de cuidado extra."),
     ("Não há selos, logos de bancos ou depoimentos inventados?", "Só use logos de parceiros autorizados, com o arquivo oficial deles."),
