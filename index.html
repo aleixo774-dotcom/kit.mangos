@@ -162,6 +162,9 @@ h3{font-size:1.05rem;color:var(--navy);letter-spacing:-.01em;line-height:1.3}
 /* logos */
 .logo-cell{border-radius:var(--r);min-height:170px;display:grid;place-items:center;padding:30px;border:1px solid var(--line)}
 .logo-cell img{width:min(300px,100%);height:auto}
+.logo-cell[data-tp]{position:relative}
+.logo-cell[data-tp]::after{content:attr(data-tp);position:absolute;left:12px;top:10px;font-size:.64rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--navy);border:1px solid var(--line)}
+.logo-cell.bg-n[data-tp]::after{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.22)}
 .bg-w{background:#fff}.bg-g{background:var(--grey)}.bg-n{background:var(--navy);border-color:var(--navy)}.bg-p{background:var(--pink);border-color:var(--pink)}
 .lc{display:flex;flex-direction:column;gap:14px}
 .lc .meta{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
@@ -538,34 +541,34 @@ a.ct-i:hover{transform:translateY(-2px);border-color:var(--navy)}
     <div class="sec-h">
       <span class="ey">02 · Logomarca</span>
       <h2>Quatro cores, uma regra: contraste sempre.</h2>
-      <p>Escolha a versão pelo fundo. Todas em PNG transparente nos tamanhos 2000, 1000 e 500 px de largura.</p>
+      <p>Escolha a versão pelo fundo. Todos os arquivos têm <b>fundo transparente</b> (PNG em 2000, 1000 e 500 px de largura, e SVG em vetor). O fundo branco ou azul que aparece nos quadros abaixo é só a prévia: o arquivo baixado não tem fundo.</p>
     </div>
     <div class="grid g2">
       <div class="lc">
-        <div class="logo-cell bg-w"><img src="assets/logos/mangos-logo-azul-1000.png?v=3" alt="Logo Mangos azul" width="300" height="57"></div>
+        <div class="logo-cell bg-w" data-tp="Arquivo sem fundo"><img src="assets/logos/mangos-logo-azul-1000.png?v=3" alt="Logo Mangos azul" width="300" height="57"></div>
         <div class="meta"><div><h3>Azul · principal no digital</h3><p>Site, e-mail, documentos e fundos claros.</p></div><span class="pill mono">#010146</span></div>
-        <div class="chips"><a class="chip" href="assets/logos/mangos-logo-azul-2000.png" download><svg class="ic"><use href="#i-dl"/></svg>2000 px</a><a class="chip" href="assets/logos/mangos-logo-azul-1000.png" download><svg class="ic"><use href="#i-dl"/></svg>1000 px</a><a class="chip" href="assets/logos/mangos-logo-azul-500.png" download><svg class="ic"><use href="#i-dl"/></svg>500 px</a></div>
+        <div class="chips"><a class="chip" href="assets/logos/mangos-logo-azul-2000.png" download><svg class="ic"><use href="#i-dl"/></svg>PNG 2000 px</a><a class="chip" href="assets/logos/mangos-logo-azul-1000.png" download>PNG 1000 px</a><a class="chip" href="assets/logos/mangos-logo-azul-500.png" download>PNG 500 px</a><a class="chip" href="assets/logos/mangos-logo-azul.svg" download>SVG vetor</a></div>
       </div>
       <div class="lc">
-        <div class="logo-cell bg-w"><img src="assets/logos/mangos-logo-rosa-1000.png?v=3" alt="Logo Mangos rosa" width="300" height="57"></div>
+        <div class="logo-cell bg-w" data-tp="Arquivo sem fundo"><img src="assets/logos/mangos-logo-rosa-1000.png?v=3" alt="Logo Mangos rosa" width="300" height="57"></div>
         <div class="meta"><div><h3>Rosa · destaque</h3><p>Impressos, peças promocionais e fundos claros.</p></div><span class="pill pk mono">#db0063</span></div>
-        <div class="chips"><a class="chip" href="assets/logos/mangos-logo-rosa-2000.png" download><svg class="ic"><use href="#i-dl"/></svg>2000 px</a><a class="chip" href="assets/logos/mangos-logo-rosa-1000.png" download><svg class="ic"><use href="#i-dl"/></svg>1000 px</a><a class="chip" href="assets/logos/mangos-logo-rosa-500.png" download><svg class="ic"><use href="#i-dl"/></svg>500 px</a></div>
+        <div class="chips"><a class="chip" href="assets/logos/mangos-logo-rosa-2000.png" download><svg class="ic"><use href="#i-dl"/></svg>PNG 2000 px</a><a class="chip" href="assets/logos/mangos-logo-rosa-1000.png" download>PNG 1000 px</a><a class="chip" href="assets/logos/mangos-logo-rosa-500.png" download>PNG 500 px</a><a class="chip" href="assets/logos/mangos-logo-rosa.svg" download>SVG vetor</a></div>
       </div>
       <div class="lc">
-        <div class="logo-cell bg-n"><img src="assets/logos/mangos-logo-branco-1000.png?v=3" alt="Logo Mangos branco" width="300" height="57"></div>
+        <div class="logo-cell bg-n" data-tp="Arquivo sem fundo"><img src="assets/logos/mangos-logo-branco-1000.png?v=3" alt="Logo Mangos branco" width="300" height="57"></div>
         <div class="meta"><div><h3>Branco · fundos escuros</h3><p>Rodapé, capas, vídeo e fundo azul ou rosa.</p></div><span class="pill mono">#ffffff</span></div>
-        <div class="chips"><a class="chip" href="assets/logos/mangos-logo-branco-2000.png" download><svg class="ic"><use href="#i-dl"/></svg>2000 px</a><a class="chip" href="assets/logos/mangos-logo-branco-1000.png" download><svg class="ic"><use href="#i-dl"/></svg>1000 px</a><a class="chip" href="assets/logos/mangos-logo-branco-500.png" download><svg class="ic"><use href="#i-dl"/></svg>500 px</a></div>
+        <div class="chips"><a class="chip" href="assets/logos/mangos-logo-branco-2000.png" download><svg class="ic"><use href="#i-dl"/></svg>PNG 2000 px</a><a class="chip" href="assets/logos/mangos-logo-branco-1000.png" download>PNG 1000 px</a><a class="chip" href="assets/logos/mangos-logo-branco-500.png" download>PNG 500 px</a><a class="chip" href="assets/logos/mangos-logo-branco.svg" download>SVG vetor</a></div>
       </div>
       <div class="lc">
-        <div class="logo-cell bg-n"><img src="assets/logos/mangos-logo-verde-1000.png?v=3" alt="Logo Mangos verde" width="300" height="57"></div>
+        <div class="logo-cell bg-n" data-tp="Arquivo sem fundo"><img src="assets/logos/mangos-logo-verde-1000.png?v=3" alt="Logo Mangos verde" width="300" height="57"></div>
         <div class="meta"><div><h3>Verde · impacto digital</h3><p>Somente sobre azul noturno: anúncios, stories, vídeo.</p></div><span class="pill lm mono">#b7fe00</span></div>
-        <div class="chips"><a class="chip" href="assets/logos/mangos-logo-verde-2000.png" download><svg class="ic"><use href="#i-dl"/></svg>2000 px</a><a class="chip" href="assets/logos/mangos-logo-verde-1000.png" download><svg class="ic"><use href="#i-dl"/></svg>1000 px</a><a class="chip" href="assets/logos/mangos-logo-verde-500.png" download><svg class="ic"><use href="#i-dl"/></svg>500 px</a></div>
+        <div class="chips"><a class="chip" href="assets/logos/mangos-logo-verde-2000.png" download><svg class="ic"><use href="#i-dl"/></svg>PNG 2000 px</a><a class="chip" href="assets/logos/mangos-logo-verde-1000.png" download>PNG 1000 px</a><a class="chip" href="assets/logos/mangos-logo-verde-500.png" download>PNG 500 px</a><a class="chip" href="assets/logos/mangos-logo-verde.svg" download>SVG vetor</a></div>
       </div>
     </div>
 
     <div class="lockups">
       <h3 style="font-size:1.25rem">Assinaturas com descritor</h3>
-      <p style="margin:6px 0 0;font-size:.88rem;color:var(--muted);max-width:52em">Três descritores oficiais, cada um nas quatro cores. Use o que melhor representa o material: nas versões brancas e verdes, aplique sobre azul noturno.</p>
+      <p style="margin:6px 0 0;font-size:.88rem;color:var(--muted);max-width:52em">Três descritores oficiais, cada um nas quatro cores, em PNG com fundo transparente. Use o que melhor representa o material: as versões branca e verde são para aplicar sobre fundo escuro (a verde some em fundo branco).</p>
       <div style="margin-top:28px"><div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:12px"><h3>Assessoria Financeira e Seguros</h3><span class="pill">Assinatura institucional</span></div>
       <div class="grid g2">
         <div class="lc"><div class="logo-cell bg-w" style="min-height:150px"><img src="assets/logos/mangos-assinatura-assessoria-financeira-e-seguros-azul-1000.png?v=3" alt="Mangos, Assessoria Financeira e Seguros, azul" width="1000" height="191" loading="lazy"></div><div class="chips"><a class="chip" href="assets/logos/mangos-assinatura-assessoria-financeira-e-seguros-azul-2000.png" download><svg class="ic"><use href="#i-dl"/></svg>Azul 2000</a><a class="chip" href="assets/logos/mangos-assinatura-assessoria-financeira-e-seguros-azul-1000.png" download>1000</a></div></div>
