@@ -572,13 +572,13 @@ html[data-foco="parceiros"] main>section:not(#parceiros){display:none}
 html[data-solo] .hdr .nav,html[data-solo] .hamb,html[data-solo] .drawer,html[data-solo] .btn-dl,html[data-solo] .fb-back,html[data-solo] .ftr .btn,html[data-solo] .shr{display:none!important}
 html[data-solo] .logo{pointer-events:none;cursor:default}
 html[data-solo] .fb-title{padding-left:4px}
-@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@media print{main{zoom:.88}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .hdr,.focusbar,.drawer,.toast,.shr,.ftr,.nopr{display:none!important}
 html[data-foco] main{padding-top:0!important;min-height:0!important}
 section{padding:18px 0!important}.wrap{width:calc(100% - 8mm)!important}
 .lc,.sw,.bt,.card,.golden,.tbl tr,.sec-h{break-inside:avoid}
 h3{break-after:avoid}.tw{overflow:visible!important}.tbl,.tw .tbl.mx{min-width:0!important;break-inside:avoid}
-.grid.g2{grid-template-columns:1fr 1fr!important}.grid.g3{grid-template-columns:repeat(3,1fr)!important}
+.grid.g2{grid-template-columns:1fr 1fr!important}.rules{grid-template-columns:1fr 1fr!important;gap:8px!important}h3[style]{margin-top:14px!important;margin-bottom:4px!important}.grid.g2[style],.golden[style]{margin-top:12px!important}.bt .st{height:52px!important}.bt .st img{width:84px!important}.bt .cap{padding:6px 8px 8px!important}.lockups,.logo-cell{margin-top:0!important}.grid.g2[style*="align-items:start"]{display:flex!important;gap:12px!important}.grid.g2[style*="align-items:start"]>.card{flex:1}.lc{gap:8px!important}p[style]{margin-bottom:8px!important}.do{padding:7px 10px!important;gap:10px!important}.golden{padding:12px 18px!important}.golden p{margin-top:4px!important}.do p{font-size:.72rem!important}.grid.g3{grid-template-columns:repeat(3,1fr)!important}
 .bads{grid-template-columns:repeat(4,1fr)!important}.bt .st{height:78px}.bt .st img{width:96px}
 .logo-cell{min-height:112px!important;padding:34px 16px 14px!important}.logo-cell img{width:min(170px,100%)!important}
 h3+p{break-after:avoid}
@@ -1343,12 +1343,12 @@ Entregue 3 opções curtas e aponte qualquer informação que eu preciso confirm
     <div class="sec-h">
       <span class="ey">Para parceiros</span>
       <h2>Pacote de marca Mangos.</h2>
-      <p>Material oficial da Mangos, correspondente bancário e corretora de seguros. Use somente os arquivos desta página e siga as regras de uso abaixo.</p>
+      <p>Material oficial da Mangos, correspondente bancário e corretora de seguros. Use somente os arquivos desta página e siga as regras de uso abaixo, inclusive se criar o material com IA.</p>
     </div>
 
     <div class="golden nopr">
       <div><h3>Tudo o que você precisa em um só arquivo: <b>logos, símbolo, cores e guia rápido.</b></h3>
-      <p>O pacote traz as logos em PNG sem fundo e em SVG (vetor), o símbolo "m·" e um guia rápido em PDF com as regras.</p></div>
+      <p>O pacote traz as logos em PNG sem fundo e em SVG (vetor), o símbolo "m·", um guia rápido em PDF com as regras e o prompt de marca para IA.</p></div>
       <div class="chips"><a class="btn btn-lime btn-sm" href="downloads/mangos-pacote-parceiros.zip" download><svg class="ic"><use href="#i-dl"/></svg>Baixar pacote (.zip)</a><a class="btn btn-ghost btn-sm" href="downloads/mangos-guia-rapido.pdf" download>Guia rápido (.pdf)</a></div>
     </div>
 
@@ -1404,9 +1404,57 @@ Entregue 3 opções curtas e aponte qualquer informação que eu preciso confirm
     <p style="font-size:.88rem;color:var(--muted);max-width:54em;margin-bottom:14px">Estes usos não são permitidos. Nunca redesenhe, digite ou recolora a logo.</p>
     <div class="bads"><div class="bt"><div class="st" style="background:#fff"><img src="assets/logos/mangos-logo-azul-500.png?v=5" alt="" width="130" height="25" style="transform:scale(1.45,.62)" class="" loading="lazy"></div><div class="cap"><b>Esticada ou achatada</b><small>Sempre proporcional.</small></div></div><div class="bt"><div class="st" style="background:#fff"><img src="assets/logos/mangos-logo-azul-500.png?v=5" alt="" width="130" height="25" style="transform:rotate(-12deg)" class="" loading="lazy"></div><div class="cap"><b>Girada ou inclinada</b><small>Sempre na horizontal.</small></div></div><div class="bt"><div class="st" style="background:#fff"><img src="assets/logos/mangos-logo-azul-500.png?v=5" alt="" width="130" height="25" style="filter:drop-shadow(5px 6px 3px rgba(0,0,0,.55))" class="" loading="lazy"></div><div class="cap"><b>Com sombra</b><small>Sem sombra, brilho ou 3D.</small></div></div><div class="bt"><div class="st" style="background:#fff"><img src="assets/logos/mangos-logo-rosa-500.png?v=5" alt="" width="130" height="25" style="filter:drop-shadow(2px 0 0 #111) drop-shadow(-2px 0 0 #111) drop-shadow(0 2px 0 #111) drop-shadow(0 -2px 0 #111)" class="" loading="lazy"></div><div class="cap"><b>Com contorno</b><small>Sem contorno nem borda.</small></div></div><div class="bt"><div class="st" style="background:#fff"><img src="assets/logos/mangos-logo-rosa-500.png?v=5" alt="" width="130" height="25" style="filter:hue-rotate(38deg) saturate(1.2)" class="" loading="lazy"></div><div class="cap"><b>Cor inventada</b><small>Só azul, rosa, branca ou verde.</small></div></div><div class="bt"><div class="st" style="background:#fff"><img src="assets/logos/mangos-logo-verde-500.png?v=5" alt="" width="130" height="25" style="" class="" loading="lazy"></div><div class="cap"><b>Verde em fundo claro</b><small>O verde só vai em fundo escuro.</small></div></div><div class="bt"><div class="st" style="background:#111"><img src="assets/logos/mangos-logo-azul-500.png?v=5" alt="" width="130" height="25" style="" class="" loading="lazy"></div><div class="cap"><b>Azul em fundo escuro</b><small>Sem contraste: use a branca.</small></div></div><div class="bt"><div class="st" style="background:#fff"><span style="font-family:Georgia,serif;font-style:italic;font-size:2rem;color:#010146;letter-spacing:.5px">mangos.</span></div><div class="cap"><b>Digitada em outra fonte</b><small>Nunca escrever: use o arquivo.</small></div></div></div>
 
+    <h3 style="font-size:1.25rem;margin:40px 0 6px">Materiais criados com IA</h3>
+    <p style="font-size:.88rem;color:var(--muted);max-width:54em;margin-bottom:14px">Ferramentas de IA costumam distorcer logo, letras e cores. Se for usar IA, siga estas regras e passe o material pela aprovação.</p>
+    <div class="rules" style="margin-top:0">
+      <div class="do ok"><span class="i">1</span><div><b>A IA nunca desenha a logo</b><p>Peça um espaço reservado e insira depois o arquivo oficial deste pacote.</p></div></div>
+      <div class="do ok"><span class="i">2</span><div><b>Imagem sem texto e sem logo</b><p>Gere só o fundo ou a ilustração. Textos e logo entram depois, em um editor, com a fonte e os arquivos oficiais.</p></div></div>
+      <div class="do ok"><span class="i">3</span><div><b>Cores por código</b><p>Informe os códigos no prompt e confira depois com o conta-gotas: a IA costuma aproximar.</p></div></div>
+      <div class="do ok"><span class="i">4</span><div><b>Revise antes de enviar</b><p>Letras trocadas, dados inventados e slogan fora do padrão ("você acredita, a gente realiza!", sempre com "você" minúsculo) são erros comuns.</p></div></div>
+    </div>
+    <div class="nopr">
+      <div class="pbox"><div class="ph"><h3>Prompt de marca para a IA</h3><button class="btn btn-navy btn-sm" type="button" data-copy-target="pp1"><svg class="ic"><use href="#i-copy"/></svg>Copiar</button><p>Cole no começo da conversa com a ferramenta de IA.</p></div><div class="code" id="pp1" style="max-height:240px">CONTEXTO DA MARCA
+Você vai criar materiais para a Mangos, correspondente bancário e corretora de seguros de Batatais/SP, com atendimento em todo o Brasil.
+Slogan, exatamente assim: "você acredita, a gente realiza!" (sempre "você" em minúsculo, mesmo no início de frase, título ou imagem; com exclamação no final).
+Tom de voz: humano, transparente, próximo e positivo, sem exagero. Frases curtas; use "você" em vez de "o cliente".
+Nunca prometa aprovação garantida, taxas, prazos ou coberturas (dependem da instituição ou da seguradora). Não invente números, depoimentos, taxas, selos, endereços ou telefones.
+
+LOGO (REGRA MAIS IMPORTANTE)
+- NÃO desenhe, escreva, recrie, estilize nem "adapte" a logo. Deixe um espaço vazio reservado para ela: a logo oficial será inserida depois, como arquivo.
+- O nome da logo é "mangos." (minúsculo, com ponto final). Em texto corrido escreva "Mangos".
+- Nunca escreva "mangos." em outra fonte para imitar a logo.
+
+CORES (use exatamente estes valores, sem aproximar)
+- Azul noturno #010146 · Rosa #DB0063 · Verde-limão #B7FE00 · Branco #FFFFFF
+- Neutros: cinza claro #F5F5F5 · texto #1A1A1A · texto suave #4D4D6E · linha #E4E4EC
+- Modo escuro: fundo #0B0B27 · cartões #15153D · cinza #1C1C4A · azul de botões #23237A · títulos #EEF0FF · texto #E7E7F3 · secundário #AEB0CF · rosa #FF4593
+- Não use nenhuma outra cor nem tons "parecidos". Sem degradês coloridos (exceção: faixa fina institucional rosa &gt; laranja &gt; amarelo &gt; verde &gt; azul, só como separador).
+- Texto sobre verde-limão: sempre azul-escuro #010146. Texto sobre azul: branco. Texto sobre rosa: branco.
+- Verde-limão só em fundo escuro (azul, preto, cinza escuro) ou sobre o rosa #DB0063 em logo e elementos grandes. Nunca em fundo branco ou claro.
+
+TIPOGRAFIA
+- Somente Montserrat: títulos ExtraBold (800), corpo Regular (400), chamadas Bold (700).
+
+ESTILO
+- Visual limpo, fundos lisos, muito respiro, cantos arredondados, sombras leves. Sem efeitos 3D, brilhos, texturas ou ícones de dinheiro voando.
+- Círculos finos e anéis em marca d'água são permitidos como detalhe decorativo.
+- Pessoas reais, diversas, sorrindo, em ambientes acolhedores.
+- Contraste: texto normal mínimo 4,5:1; texto grande mínimo 3:1.
+
+TEXTO
+- Português do Brasil, com acentuação correta. Confira todo texto que aparecer na peça, letra por letra.
+- Use somente os dados oficiais: mangosassessoria.com.br · (16) 3662-0186 · mangos@mangosassessoria.com.br · Rua Major Antônio Cândido, 170, Centro, Batatais/SP · segunda a sexta, 8h às 18h.
+- CNPJ 25.434.104/0001-35 e SUSEP nº 242160170: use apenas quando a peça exigir e copie exatamente.
+
+ENTREGA
+- Ao final, liste as cores (hex) e a fonte usadas e confirme que NÃO desenhou a logo.
+- Se faltar informação, pergunte em vez de inventar.</div></div>
+      <div class="chips" style="margin-top:12px"><a class="btn btn-line btn-sm" href="assets/ia/mangos-prompt-ia.txt" download><svg class="ic"><use href="#i-dl"/></svg>Prompts e checklist (.txt)</a></div>
+    </div>
+
     <div class="golden" style="margin-top:38px">
       <div><h3>Antes de publicar, <b>envie a peça para aprovação.</b></h3>
-      <p>O uso da marca Mangos por terceiros é autorizado mediante aprovação prévia. Envie o material para conferência antes de divulgar.</p></div>
+      <p>O uso da marca Mangos por terceiros é autorizado mediante aprovação prévia, inclusive de materiais criados com IA. Envie o material para conferência antes de divulgar.</p></div>
       <div class="chips"><a class="btn btn-lime btn-sm" href="mailto:mangos@mangosassessoria.com.br?subject=Aprova%C3%A7%C3%A3o%20de%20pe%C3%A7a%20com%20a%20marca%20Mangos">mangos@mangosassessoria.com.br</a><a class="btn btn-ghost btn-sm" href="https://wa.me/551636620186" target="_blank" rel="noopener">WhatsApp (16) 3662-0186</a></div>
     </div>
   </div>
@@ -1420,7 +1468,7 @@ Entregue 3 opções curtas e aponte qualquer informação que eu preciso confirm
       <h2>Links para enviar.</h2>
       <p>Cada link abre só aquela parte do kit. Ex.: mande o de Uniformes para a gráfica e a pessoa cai direto nele, sem rolar a página inteira.</p>
     </div>
-    <div class="pbox"><div class="ph"><h3>Mensagem pronta · parceiro, agência ou quem pediu a logo</h3><button class="btn btn-navy btn-sm" type="button" data-copy-target="msg1"><svg class="ic"><use href="#i-copy"/></svg>Copiar</button><p>Cole no WhatsApp ou e-mail.</p></div><div class="code" id="msg1" style="max-height:none">Olá! Segue o pacote de marca oficial da Mangos, com logos em PNG sem fundo e SVG, cores e regras de uso:
+    <div class="pbox"><div class="ph"><h3>Mensagem pronta · parceiro, agência ou quem pediu a logo</h3><button class="btn btn-navy btn-sm" type="button" data-copy-target="msg1"><svg class="ic"><use href="#i-copy"/></svg>Copiar</button><p>Cole no WhatsApp ou e-mail.</p></div><div class="code" id="msg1" style="max-height:none">Olá! Segue o pacote de marca oficial da Mangos, com logos em PNG sem fundo e SVG, cores, regras de uso e orientações para materiais feitos com IA:
 https://kit.mangosassessoria.com.br/parceiros/
 
 Use somente os arquivos dessa página. Antes de publicar qualquer peça com a marca, envie para aprovação: mangos@mangosassessoria.com.br. Obrigado!</div></div><div class="pbox"><div class="ph"><h3>Mensagem pronta · gráfica (uniformes)</h3><button class="btn btn-navy btn-sm" type="button" data-copy-target="msg2"><svg class="ic"><use href="#i-copy"/></svg>Copiar</button><p>Cole no WhatsApp ou e-mail.</p></div><div class="code" id="msg2" style="max-height:none">Olá! Segue a ficha de uniformes da Mangos, com modelos, tecidos, cor do silk e arte vetorial da logo:

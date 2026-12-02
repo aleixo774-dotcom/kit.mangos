@@ -15,7 +15,7 @@ PAGINAS = {
  "uniformes": ("Uniformes da Mangos", "Modelos de camiseta e polo, tecidos, cor do silk e arte vetorial para a gráfica."),
  "uso-da-marca": ("Uso da marca", "Qual logo usar em cada fundo, erros comuns, respiro e tamanho mínimo."),
  "uso-com-ia": ("Uso da marca com IA", "Prompts, checklist e regras para materiais gerados por inteligência artificial."),
- "parceiros": ("Pacote de marca Mangos", "Logos em PNG sem fundo e SVG, símbolo, cores e regras de uso da Mangos, correspondente bancário e corretora de seguros."),
+ "parceiros": ("Pacote de marca Mangos", "Logos em PNG sem fundo e SVG, símbolo, cores, regras de uso e orientações para IA da Mangos, correspondente bancário e corretora de seguros."),
  "contato": ("Contato e dados oficiais", "Site, telefone, e-mail, endereço e horário de atendimento da Mangos."),
 }
 for slug, (t, d) in PAGINAS.items():
