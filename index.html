@@ -8,6 +8,11 @@
 <meta name="theme-color" content="#010146">
 <meta name="robots" content="noindex">
 
+<script>(function(){try{var M={"quem-somos":"marca","logos":"logos","favicon":"favicon","foto-de-perfil":"perfil","redes-sociais":"redes","cores":"cores","modo-escuro":"escuro","tipografia":"tipografia","uniformes":"uniformes","uso-da-marca":"uso","uso-com-ia":"ia","contato":"contato"},d=document.documentElement,q=new URLSearchParams(location.search).get("ver"),h=location.hash.slice(1);
+if(q==="tudo")d.setAttribute("data-all","1");
+else if(q&&M[q])d.setAttribute("data-foco",M[q]);
+else if(h&&innerWidth<900){for(var k in M){if(M[k]===h){d.setAttribute("data-foco",h);break}}}
+}catch(e){}})();</script>
 <link rel="icon" href="assets/favicon/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon/favicon-192.png">
@@ -19,7 +24,8 @@
 <meta property="og:site_name" content="mangos.">
 <meta property="og:title" content="Mangos · Kit de Marca 2026">
 <meta property="og:description" content="Logos, favicon, foto de perfil, capas, cores e diretrizes oficiais da Mangos.">
-<meta property="og:image" content="assets/social/og-kit-1200x630.png">
+<meta property="og:image" content="https://kit.mangosassessoria.com.br/assets/social/og-kit-1200x630.png">
+<meta property="og:url" content="https://kit.mangosassessoria.com.br/">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -49,12 +55,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* header */
 .hdr{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
 .hdr.solid{border-color:var(--line)}
-.hdr .wrap{display:flex;align-items:center;gap:20px;height:72px}
+.hdr .wrap{display:flex;align-items:center;gap:20px;height:72px;width:min(1480px,100% - 40px)}
 .logo img{height:28px;width:auto;max-width:none}
 .nav{display:none;gap:2px;margin-left:12px}
 .nav a{white-space:nowrap;padding:8px 10px;border-radius:8px;font-weight:600;font-size:.86rem;color:var(--navy);transition:background .2s}
 .nav a:hover{background:var(--grey)}
-@media(min-width:1180px){.nav{display:flex}.hamb,.drawer{display:none!important}}
+@media(min-width:1400px){.nav{display:flex}.hamb,.drawer{display:none!important}}
 .nav a.on{background:var(--navy);color:#fff}
 .nav a.on:hover{background:var(--navy)}
 .hamb{display:inline-flex;flex:none;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:#fff;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0;transition:background .2s,border-color .2s}
@@ -136,9 +142,13 @@ h2{font-size:clamp(1.6rem,3.4vw,2.3rem);line-height:1.15;letter-spacing:-.025em;
 h3{font-size:1.05rem;color:var(--navy);letter-spacing:-.01em;line-height:1.3}
 .card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--sh1)}
 .grid{display:grid;gap:18px}
+.grid>*{min-width:0}
 @media(min-width:760px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}}
 @media(min-width:560px) and (max-width:759px){.g4{grid-template-columns:1fr 1fr}}
 .pill{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--grey);color:var(--muted);border:1px solid var(--line)}
+.pill{white-space:nowrap;flex:none}
+.pill.mono{overflow-wrap:normal;word-break:normal}
+.lc .meta>div{min-width:0}
 .pill.pk{background:rgba(219,0,99,.08);color:var(--pink);border-color:rgba(219,0,99,.2)}
 .pill.lm{background:var(--navy);color:var(--lime);border-color:var(--navy)}
 .mono{overflow-wrap:anywhere;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.78rem}
@@ -360,7 +370,7 @@ a.ct-i:hover{transform:translateY(-2px);border-color:var(--navy)}
 .warn b{color:var(--pink)}
 .warn .ic{color:var(--pink);margin-top:3px}
 .pecas{margin-top:22px}
-.chipsw{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--navy)}
+.chipsw{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--navy)}
 .chipsw i{width:18px;height:18px;border-radius:50%;border:1.5px solid rgba(0,0,0,.15);display:inline-block}
 
 /* modo escuro */
@@ -432,6 +442,114 @@ a.ct-i:hover{transform:translateY(-2px);border-color:var(--navy)}
 @media(min-width:760px){.rules{grid-template-columns:1fr 1fr}}
 .sympair{display:grid;gap:16px}
 @media(min-width:760px){.sympair{grid-template-columns:1fr 1fr}}
+
+/* uso correto + IA */
+.golden{background:var(--navy);color:#fff;border-radius:22px;padding:30px 32px;display:grid;gap:18px;position:relative;overflow:hidden;margin-bottom:28px}
+@media(min-width:860px){.golden{grid-template-columns:1.4fr 1fr;align-items:center}}
+.golden::after{content:"";position:absolute;right:-90px;bottom:-110px;width:340px;height:340px;border-radius:50%;border:1.5px dashed rgba(183,254,0,.5)}
+.golden h3{color:#fff;font-size:1.3rem;line-height:1.25;position:relative}
+.golden h3 b{color:var(--lime)}
+.golden p{color:rgba(255,255,255,.8);font-size:.92rem;margin-top:8px;position:relative}
+.golden .chips{position:relative;z-index:1}
+.mx td,.mx th{text-align:center}.mx td:first-child,.mx th:first-child{text-align:left}
+.mx .bgn{display:inline-flex;align-items:center;gap:10px;font-weight:700;color:var(--navy)}
+.mx .bgn i{width:28px;height:28px;border-radius:8px;border:1px solid rgba(0,0,0,.15);flex:none;display:inline-block}
+.tw .tbl.mx{min-width:680px}
+.bads{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:760px){.bads{grid-template-columns:repeat(4,1fr)}}
+.bt{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.bt .st{height:104px;display:grid;place-items:center;position:relative;overflow:hidden}
+.bt .st img{width:130px;height:auto}
+.bt .st::after{content:"✕";position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.68rem;font-weight:900;color:#fff;background:var(--pink)}
+.bt .cap{padding:10px 12px 12px}.bt .cap b{display:block;font-size:.8rem;color:var(--navy);line-height:1.3}.bt .cap small{display:block;font-size:.72rem;color:var(--muted);line-height:1.4;margin-top:2px}
+.clr{display:inline-block;position:relative;padding:var(--d);border:1.5px dashed var(--pink);background:#fff;border-radius:6px}
+.clr img{width:var(--w);height:auto;display:block}
+.clr i{position:absolute;width:var(--d);height:var(--d);border-radius:50%;background:rgba(219,0,99,.22);border:1px solid var(--pink)}
+.clr .t{top:0;left:50%;transform:translateX(-50%)}.clr .b{bottom:0;left:50%;transform:translateX(-50%)}.clr .l{left:0;top:50%;transform:translateY(-50%)}.clr .r{right:0;top:50%;transform:translateY(-50%)}
+.pbox{margin-top:22px}
+.pbox .ph{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.pbox .ph h3{font-size:1.05rem}
+.pbox .ph p{font-size:.84rem;color:var(--muted);flex-basis:100%}
+.pbox .code{white-space:pre-wrap;max-height:340px;overflow:auto;font-size:.74rem;line-height:1.7}
+.steps4{display:grid;gap:12px;margin-bottom:26px}
+@media(min-width:860px){.steps4{grid-template-columns:repeat(4,1fr)}}
+.steps4 .st4{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:.86rem;color:var(--muted)}
+.steps4 .st4 b{display:block;color:var(--navy);font-size:.92rem;margin-bottom:4px}
+.steps4 .st4 em{font-style:normal;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--navy);color:var(--lime);font-weight:800;font-size:.78rem;margin-bottom:8px}
+.ck2{list-style:none;padding:0;display:grid;gap:10px}
+@media(min-width:900px){.ck2{grid-template-columns:1fr 1fr;gap:10px 28px}}
+.ck2 li{display:flex;gap:12px;align-items:flex-start;font-size:.9rem;color:var(--muted);line-height:1.5}
+.ck2 li::before{content:"";width:18px;height:18px;border-radius:6px;border:2px solid var(--pink);flex:none;margin-top:3px}
+.ck2 li b{display:block;color:var(--navy);font-weight:700}
+.iaerr{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:900px){.iaerr{grid-template-columns:repeat(4,1fr)}}
+.iaerr .card{padding:16px 18px;box-shadow:none}
+.iaerr .card b{display:block;color:var(--navy);font-size:.9rem;margin-bottom:4px}.iaerr .card p{font-size:.8rem;color:var(--muted);line-height:1.5}
+.okp.gr{background:#fff7e0;color:#8a5a00;border-color:#f0d58a}
+.okp.no{background:#fff5f8;color:#db0063;border-color:#f5c6d8}
+
+/* atalhos (início), modo foco e compartilhar */
+.launcher{padding:40px 0 30px;background:linear-gradient(180deg,var(--grey) 0%,#fff 100%)}
+.launcher .lh{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.launcher h2{margin:6px 0 0;font-size:clamp(1.5rem,4.5vw,2rem)}
+.launcher .lh p{font-size:.9rem;color:var(--muted)}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:640px){.tiles{grid-template-columns:repeat(3,1fr);gap:14px}}
+@media(min-width:1000px){.tiles{grid-template-columns:repeat(4,1fr)}}
+.tile{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:16px;border-radius:22px;min-height:138px;background:#fff;color:var(--navy);border:1px solid var(--line);overflow:hidden;box-shadow:var(--sh1);transition:transform .3s var(--ease),box-shadow .3s}
+.tile:hover{transform:translateY(-4px)}.tile:active{transform:scale(.97)}
+.tile::after{content:"";position:absolute;right:-46px;bottom:-46px;width:96px;height:96px;border-radius:50%;border:1.5px solid currentColor;opacity:.16;transition:transform .5s var(--ease)}
+.tile:hover::after{transform:scale(1.25)}
+.tile .ti{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--grey);color:var(--navy);transition:transform .3s var(--ease)}
+.tile:hover .ti{transform:rotate(-8deg) scale(1.06)}
+.tile .ti .ic{width:24px;height:24px}
+.tile b{display:block;font-size:1rem;line-height:1.2;letter-spacing:-.01em}
+.tile small{display:block;font-size:.74rem;line-height:1.35;margin-top:3px;color:var(--muted)}
+.tile .go{position:absolute;right:12px;top:12px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(1,1,70,.06);color:inherit}
+.tile .go .ic{width:15px;height:15px}
+.t-navy{background:var(--navy);color:#fff;border-color:var(--navy)}
+.t-navy .ti{background:rgba(255,255,255,.12);color:var(--lime)}.t-navy small{color:rgba(255,255,255,.78)}.t-navy .go{background:rgba(255,255,255,.14)}
+.t-pink{background:var(--pink);color:#fff;border-color:var(--pink)}
+.t-pink .ti{background:rgba(255,255,255,.2);color:#fff}.t-pink small{color:#fff}.t-pink .go{background:rgba(255,255,255,.2)}
+.t-lime{background:var(--lime);color:var(--navy);border-color:var(--lime)}
+.t-lime .ti{background:rgba(1,1,70,.1)}.t-lime small{color:var(--navy)}.t-lime .go{background:rgba(1,1,70,.1)}
+.launcher .more{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+html:not([data-all]) .only-all,html[data-all] .only-home{display:none!important}
+.focusbar{display:none;position:fixed;top:72px;left:0;right:0;z-index:48;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+html[data-foco] .focusbar{display:block}
+.focusbar .wrap{display:flex;align-items:center;gap:10px;height:54px}
+.fb-back{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.82rem;color:var(--navy);padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;white-space:nowrap;min-height:38px}
+.fb-title{flex:1;font-size:.92rem;font-weight:800;color:var(--navy);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:-.01em}
+.fb-share{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.82rem;color:#fff;background:var(--navy);padding:8px 14px;border-radius:10px;min-height:38px;white-space:nowrap}
+@media(max-width:520px){.fb-back span,.fb-share span{display:none}.fb-back,.fb-share{padding:8px 11px}}
+html[data-foco] .hero,html[data-foco] .hero+.sep,html[data-foco] .launcher,html[data-foco] #links{display:none}
+html[data-foco] main{padding-top:84px;min-height:70vh}
+html[data-foco] .shr{display:none}
+html[data-foco="marca"] main>section:not(#marca){display:none}
+html[data-foco="logos"] main>section:not(#logos){display:none}
+html[data-foco="favicon"] main>section:not(#favicon){display:none}
+html[data-foco="perfil"] main>section:not(#perfil){display:none}
+html[data-foco="redes"] main>section:not(#redes){display:none}
+html[data-foco="cores"] main>section:not(#cores){display:none}
+html[data-foco="escuro"] main>section:not(#escuro){display:none}
+html[data-foco="tipografia"] main>section:not(#tipografia){display:none}
+html[data-foco="uniformes"] main>section:not(#uniformes){display:none}
+html[data-foco="uso"] main>section:not(#uso){display:none}
+html[data-foco="ia"] main>section:not(#ia){display:none}
+html[data-foco="contato"] main>section:not(#contato){display:none}
+@media(max-width:899px){
+  html:not([data-foco]):not([data-all]) main>section:not(#inicio):not(#links){display:none}
+  .hero{padding:96px 0 18px}.hero-card,.hero .checks,.hero .lead{display:none}.hero h1{font-size:1.85rem;margin:14px 0 12px}.hero-cta{margin-top:14px}
+  html:not([data-foco]):not([data-all]) .hero-cta .btn-line{display:none}
+}
+.sec-h{position:relative}
+.shr{position:absolute;right:0;top:-4px;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.78rem;color:var(--navy);padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;min-height:36px}
+.shr:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+@media(max-width:700px){.shr span{display:none}.shr{padding:8px 10px}}
+.lks{display:grid;gap:10px}
+.lk{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.lk b{display:block;color:var(--navy);font-size:.94rem}
+.lk .url{display:block;font-family:ui-monospace,Menlo,monospace;font-size:.74rem;color:var(--muted);overflow-wrap:anywhere}
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);background:var(--navy);color:#fff;padding:12px 20px;border-radius:12px;font-weight:700;font-size:.85rem;opacity:0;pointer-events:none;transition:.3s var(--ease);z-index:80;box-shadow:0 14px 40px -10px rgba(1,1,70,.5)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media(max-width:560px){section{padding:56px 0}.type-hero{padding:28px 22px}.about .big{padding:26px 22px}}
@@ -458,6 +576,17 @@ a.ct-i:hover{transform:translateY(-2px);border-color:var(--navy)}
   <symbol id="i-chl" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
   <symbol id="i-chr" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
   <symbol id="i-cash" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.500"/><circle cx="12" cy="12" r="2.500"/><path d="M6.500 9.500v5M17.500 9.500v5"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.500-7-10a4 4 0 017-2.600A4 4 0 0119 10c0 5.500-7 10-7 10z"/></symbol>
+  <symbol id="i-shapes" viewBox="0 0 24 24"><rect x="3.500" y="3.500" width="9" height="9" rx="2"/><circle cx="16.500" cy="16.500" r="4"/><path d="M5 20l3.500-6 3.500 6z"/></symbol>
+  <symbol id="i-tab" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="M3 9.500h18"/><circle cx="6.500" cy="7.300" r=".7" fill="currentColor"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.500"/><circle cx="18" cy="6" r="2.500"/><circle cx="18" cy="18" r="2.500"/><path d="M8.200 10.800l7.600-3.600M8.200 13.200l7.600 3.600"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18c1.600 0 2.200-1.100 1.600-2.200-.6-1.100 0-2.300 1.400-2.300H17a4 4 0 004-4c0-5-4-9.500-9-9.500z"/><circle cx="7.500" cy="11" r="1" fill="currentColor"/><circle cx="10.500" cy="7.200" r="1" fill="currentColor"/><circle cx="15" cy="7.500" r="1" fill="currentColor"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.500A8 8 0 019.500 4 8 8 0 1020 14.500z"/></symbol>
+  <symbol id="i-type" viewBox="0 0 24 24"><path d="M3.500 19L9 5l5.500 14M5.500 14h7M15 19l3-8 3 8M16.200 16.500h3.600"/></symbol>
+  <symbol id="i-shirt" viewBox="0 0 24 24"><path d="M8.500 4L3 7l2 4 3-1v10h8V10l3 1 2-4-5.500-3a3.500 3.500 0 01-7 0z"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 3l1.800 5.200L18 10l-5.200 1.800L11 17l-1.800-5.200L4 10l5.200-1.800z"/><path d="M19 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9.500L4 20z"/><path d="M8 9.500h8M8 12.500h5"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.500"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></symbol>
 </svg>
 
@@ -465,7 +594,7 @@ a.ct-i:hover{transform:translateY(-2px);border-color:var(--navy)}
   <div class="wrap">
     <a class="logo" href="#topo" aria-label="Mangos, início do kit"><img class="logo-full" src="assets/logos/mangos-logo-azul-500.png?v=3" alt="mangos." width="130" height="25"><img class="logo-sym" src="assets/favicon/favicon-96.png?v=3" alt="" width="40" height="40" aria-hidden="true"></a>
     <nav class="nav" aria-label="Seções do kit">
-      <a href="#marca">Marca</a><a href="#logos">Logos</a><a href="#favicon">Favicon</a><a href="#perfil">Perfil</a><a href="#redes">Redes</a><a href="#cores">Cores</a><a href="#escuro">Modo escuro</a><a href="#tipografia">Tipografia</a><a href="#uniformes">Uniformes</a><a href="#uso">Uso</a><a href="#contato">Contato</a>
+      <a href="#marca">Marca</a><a href="#logos">Logos</a><a href="#favicon">Favicon</a><a href="#perfil">Perfil</a><a href="#redes">Redes</a><a href="#cores">Cores</a><a href="#escuro">Modo escuro</a><a href="#tipografia">Tipografia</a><a href="#uniformes">Uniformes</a><a href="#uso">Uso</a><a href="#ia">IA</a><a href="#contato">Contato</a>
     </nav>
     <div class="sp"></div>
     <button class="hamb" id="menuBtn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Abrir menu"><span></span><span></span><span></span></button>
@@ -473,9 +602,14 @@ a.ct-i:hover{transform:translateY(-2px);border-color:var(--navy)}
   </div>
 </header>
 
+<div class="focusbar" id="focusbar"><div class="wrap">
+  <a class="fb-back" href="./"><svg class="ic" aria-hidden="true"><use href="#i-chl"/></svg><span>Todas as áreas</span></a>
+  <b class="fb-title"></b>
+  <button class="fb-share" type="button" id="fbShare" aria-label="Compartilhar este link"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg><span>Compartilhar</span></button>
+</div></div>
 <div class="drawer" id="mnav" aria-hidden="true">
   <div class="panel"><div class="wrap">
-    <nav aria-label="Menu do kit"><ul><li><a class="it" href="#marca"><small>01</small>Quem somos</a></li><li><a class="it" href="#logos"><small>02</small>Logomarca</a></li><li><a class="it" href="#favicon"><small>03</small>Favicon e ícones</a></li><li><a class="it" href="#perfil"><small>04</small>Foto de perfil</a></li><li><a class="it" href="#redes"><small>05</small>Redes sociais</a></li><li><a class="it" href="#cores"><small>06</small>Cores</a></li><li><a class="it" href="#escuro"><small>07</small>Modo escuro</a></li><li><a class="it" href="#tipografia"><small>08</small>Tipografia</a></li><li><a class="it" href="#uniformes"><small>09</small>Uniformes</a></li><li><a class="it" href="#uso"><small>10</small>Diretrizes de uso</a></li><li><a class="it" href="#contato"><small>11</small>Contato</a></li></ul></nav>
+    <nav aria-label="Menu do kit"><ul><li><a class="it" href="./"><small><svg class="ic" aria-hidden="true" style="width:17px;height:17px"><use href="#i-home"/></svg></small>Todas as áreas</a></li><li><a class="it" href="#marca"><small>01</small>Quem somos</a></li><li><a class="it" href="#logos"><small>02</small>Logomarca</a></li><li><a class="it" href="#favicon"><small>03</small>Favicon e ícones</a></li><li><a class="it" href="#perfil"><small>04</small>Foto de perfil</a></li><li><a class="it" href="#redes"><small>05</small>Redes sociais</a></li><li><a class="it" href="#cores"><small>06</small>Cores</a></li><li><a class="it" href="#escuro"><small>07</small>Modo escuro</a></li><li><a class="it" href="#tipografia"><small>08</small>Tipografia</a></li><li><a class="it" href="#uniformes"><small>09</small>Uniformes</a></li><li><a class="it" href="#uso"><small>10</small>Diretrizes de uso</a></li><li><a class="it" href="#ia"><small>11</small>Uso com IA</a></li><li><a class="it" href="#contato"><small>12</small>Contato</a></li></ul></nav>
     <div class="go"><a class="btn btn-pink" href="downloads/mangos-kit-completo.zip" download><svg class="ic"><use href="#i-dl"/></svg>Baixar kit completo (.zip)</a></div>
   </div></div>
 </div>
@@ -515,6 +649,18 @@ a.ct-i:hover{transform:translateY(-2px);border-color:var(--navy)}
   </div>
 </div>
 <div class="sep"></div>
+
+<section class="launcher" id="inicio" aria-labelledby="inicioT">
+  <div class="wrap">
+    <div class="lh"><div><span class="ey">Atalhos</span><h2 id="inicioT">O que você precisa hoje?</h2></div><p>Toque e vá direto.</p></div>
+    <div class="tiles"><a class="tile t-navy" href="?ver=logos"><span class="go"><svg class="ic" aria-hidden="true"><use href="#i-arr"/></svg></span><span class="ti"><svg class="ic" aria-hidden="true"><use href="#i-shapes"/></svg></span><span><b>Logos</b><small>PNG, SVG e sem fundo</small></span></a><a class="tile t-pink" href="?ver=foto-de-perfil"><span class="go"><svg class="ic" aria-hidden="true"><use href="#i-arr"/></svg></span><span class="ti"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></span><span><b>Foto de perfil</b><small>Redes, WhatsApp e Google</small></span></a><a class="tile t-lime" href="?ver=uniformes"><span class="go"><svg class="ic" aria-hidden="true"><use href="#i-arr"/></svg></span><span class="ti"><svg class="ic" aria-hidden="true"><use href="#i-shirt"/></svg></span><span><b>Uniformes</b><small>Camisetas, polos e silk</small></span></a><a class="tile " href="?ver=uso-da-marca"><span class="go"><svg class="ic" aria-hidden="true"><use href="#i-arr"/></svg></span><span class="ti"><svg class="ic" aria-hidden="true"><use href="#i-sh"/></svg></span><span><b>Uso da marca</b><small>O que pode e o que não pode</small></span></a><a class="tile " href="?ver=cores"><span class="go"><svg class="ic" aria-hidden="true"><use href="#i-arr"/></svg></span><span class="ti"><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg></span><span><b>Cores</b><small>Códigos e combinações</small></span></a><a class="tile t-navy" href="?ver=modo-escuro"><span class="go"><svg class="ic" aria-hidden="true"><use href="#i-arr"/></svg></span><span class="ti"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg></span><span><b>Modo escuro</b><small>O azul-noite do site</small></span></a><a class="tile " href="?ver=redes-sociais"><span class="go"><svg class="ic" aria-hidden="true"><use href="#i-arr"/></svg></span><span class="ti"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg></span><span><b>Redes sociais</b><small>Capas e banners</small></span></a><a class="tile t-pink" href="?ver=uso-com-ia"><span class="go"><svg class="ic" aria-hidden="true"><use href="#i-arr"/></svg></span><span class="ti"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg></span><span><b>Uso com IA</b><small>Prompts e checklist</small></span></a><a class="tile " href="?ver=favicon"><span class="go"><svg class="ic" aria-hidden="true"><use href="#i-arr"/></svg></span><span class="ti"><svg class="ic" aria-hidden="true"><use href="#i-tab"/></svg></span><span><b>Favicon</b><small>Ícones do site e do app</small></span></a><a class="tile t-lime" href="?ver=tipografia"><span class="go"><svg class="ic" aria-hidden="true"><use href="#i-arr"/></svg></span><span class="ti"><svg class="ic" aria-hidden="true"><use href="#i-type"/></svg></span><span><b>Tipografia</b><small>Montserrat</small></span></a><a class="tile " href="?ver=quem-somos"><span class="go"><svg class="ic" aria-hidden="true"><use href="#i-arr"/></svg></span><span class="ti"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg></span><span><b>Quem somos</b><small>A marca em uma frase</small></span></a><a class="tile t-navy" href="?ver=contato"><span class="go"><svg class="ic" aria-hidden="true"><use href="#i-arr"/></svg></span><span class="ti"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span><span><b>Contato</b><small>Dados oficiais</small></span></a></div>
+    <div class="more">
+      <a class="btn btn-line btn-sm only-home" href="?ver=tudo">Ver tudo em uma página</a>
+      <a class="btn btn-line btn-sm only-all" href="./">Voltar aos atalhos</a>
+      <a class="btn btn-navy btn-sm" href="#links"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg>Links para enviar</a>
+    </div>
+  </div>
+</section>
 
 <!-- MARCA -->
 <section id="marca">
@@ -730,10 +876,10 @@ a.ct-i:hover{transform:translateY(-2px);border-color:var(--navy)}
       <p>Modelos prontos nos formatos de cada rede. Para a foto de perfil, veja a seção anterior.</p>
     </div>
     <div class="grid g2">
-      <div class="cover"><img src="assets/social/capa-linkedin-1584x396.png?v=3" alt="Capa LinkedIn" width="1584" height="396" loading="lazy"><div class="meta"><p><b>LinkedIn</b> · 1584 × 396</p><a class="chip" href="assets/social/capa-linkedin-1584x396.png" download><svg class="ic"><use href="#i-dl"/></svg>PNG</a></div></div>
-      <div class="cover"><img src="assets/social/capa-facebook-1640x624.png?v=3" alt="Capa Facebook" width="1640" height="624" loading="lazy"><div class="meta"><p><b>Facebook</b> · 1640 × 624 (vale para Google Meu Negócio, recortando)</p><a class="chip" href="assets/social/capa-facebook-1640x624.png" download><svg class="ic"><use href="#i-dl"/></svg>PNG</a></div></div>
-      <div class="cover"><img src="assets/social/capa-youtube-2560x1440.png?v=3" alt="Capa YouTube" width="2560" height="1440" loading="lazy"><div class="meta"><p><b>YouTube</b> · 2560 × 1440</p><a class="chip" href="assets/social/capa-youtube-2560x1440.png" download><svg class="ic"><use href="#i-dl"/></svg>PNG</a></div></div>
-      <div class="cover"><img src="assets/social/og-kit-1200x630.png?v=3" alt="Imagem de compartilhamento" width="1200" height="630" loading="lazy"><div class="meta"><p><b>Compartilhamento de links</b> · 1200 × 630</p><a class="chip" href="assets/social/og-kit-1200x630.png" download><svg class="ic"><use href="#i-dl"/></svg>PNG</a></div></div>
+      <div class="cover"><img src="assets/social/capa-linkedin-1584x396.png?v=4" alt="Capa LinkedIn" width="1584" height="396" loading="lazy"><div class="meta"><p><b>LinkedIn</b> · 1584 × 396</p><a class="chip" href="assets/social/capa-linkedin-1584x396.png" download><svg class="ic"><use href="#i-dl"/></svg>PNG</a></div></div>
+      <div class="cover"><img src="assets/social/capa-facebook-1640x624.png?v=4" alt="Capa Facebook" width="1640" height="624" loading="lazy"><div class="meta"><p><b>Facebook</b> · 1640 × 624 (vale para Google Meu Negócio, recortando)</p><a class="chip" href="assets/social/capa-facebook-1640x624.png" download><svg class="ic"><use href="#i-dl"/></svg>PNG</a></div></div>
+      <div class="cover"><img src="assets/social/capa-youtube-2560x1440.png?v=4" alt="Capa YouTube" width="2560" height="1440" loading="lazy"><div class="meta"><p><b>YouTube</b> · 2560 × 1440</p><a class="chip" href="assets/social/capa-youtube-2560x1440.png" download><svg class="ic"><use href="#i-dl"/></svg>PNG</a></div></div>
+      <div class="cover"><img src="assets/social/og-kit-1200x630.png?v=4" alt="Imagem de compartilhamento" width="1200" height="630" loading="lazy"><div class="meta"><p><b>Compartilhamento de links</b> · 1200 × 630</p><a class="chip" href="assets/social/og-kit-1200x630.png" download><svg class="ic"><use href="#i-dl"/></svg>PNG</a></div></div>
     </div>
     <div class="safe" style="margin-top:18px"><b>Dica de área segura:</b> as redes cortam as bordas e sobrepõem a foto de perfil no canto inferior esquerdo. Por isso o conteúdo das capas fica centralizado e longe das laterais.</div>
     <div style="margin-top:20px"><a class="btn btn-navy btn-sm" href="downloads/mangos-capas-redes.zip" download><svg class="ic"><use href="#i-dl"/></svg>Todas as capas (.zip)</a></div>
@@ -1006,6 +1152,39 @@ Enviar prova física (ou foto do silk no tecido) para aprovação antes de produ
       <span class="ey">10 · Diretrizes de uso</span>
       <h2>Para a marca parecer sempre a mesma.</h2>
     </div>
+    <div class="golden">
+      <div><h3>Regra de ouro: <b>use sempre os arquivos oficiais.</b> Nunca redesenhe, digite ou recolora a logo.</h3>
+      <p>Cores só pelo código (hex), nunca "no olho". Em dúvida, volte a esta página ou pergunte antes de publicar.</p></div>
+      <div class="chips"><a class="btn btn-lime btn-sm" href="downloads/mangos-logos.zip" download><svg class="ic"><use href="#i-dl"/></svg>Logos oficiais (.zip)</a><a class="btn btn-ghost btn-sm" href="#ia">Uso com IA</a></div>
+    </div>
+
+    <h3 style="font-size:1.25rem;margin:0 0 6px">Qual logo usar em cada fundo</h3>
+    <p style="font-size:.88rem;color:var(--muted);max-width:54em;margin-bottom:14px">Escolha a logo pelo fundo. Não há exceções além das marcadas.</p>
+    <div class="tw"><table class="tbl mx">
+      <thead><tr><th>Fundo</th><th>Logo azul</th><th>Logo rosa</th><th>Logo branca</th><th>Logo verde</th></tr></thead>
+      <tbody><tr><td><span class="bgn"><i style="background:#ffffff"></i>Branco ou cinza claro<br><small style="font-weight:500;color:var(--muted)">#FFFFFF · #F5F5F5</small></span></td><td><span class="okp">✓ usar</span></td><td><span class="okp">✓ usar</span></td><td><span class="okp no">✕ não</span></td><td><span class="okp no">✕ não</span></td></tr><tr><td><span class="bgn"><i style="background:#010146"></i>Azul<br><small style="font-weight:500;color:var(--muted)">#010146 · #0B0B27 · #23237A</small></span></td><td><span class="okp no">✕ não</span></td><td><span class="okp no">✕ não</span></td><td><span class="okp">✓ usar</span></td><td><span class="okp">✓ usar</span></td></tr><tr><td><span class="bgn"><i style="background:#111111"></i>Preto ou cinza escuro</span></td><td><span class="okp no">✕ não</span></td><td><span class="okp no">✕ não</span></td><td><span class="okp">✓ usar</span></td><td><span class="okp">✓ usar</span></td></tr><tr><td><span class="bgn"><i style="background:#db0063"></i>Rosa<br><small style="font-weight:500;color:var(--muted)">#DB0063</small></span></td><td><span class="okp no">✕ não</span></td><td><span class="okp no">✕ não</span></td><td><span class="okp">✓ usar</span></td><td><span class="okp gr">✓ só peças grandes</span></td></tr><tr><td><span class="bgn"><i style="background:#b7fe00"></i>Verde-limão<br><small style="font-weight:500;color:var(--muted)">#B7FE00</small></span></td><td><span class="okp">✓ usar</span></td><td><span class="okp no">✕ não</span></td><td><span class="okp no">✕ não</span></td><td><span class="okp no">✕ não</span></td></tr></tbody>
+    </table></div>
+    <p style="font-size:.82rem;color:var(--muted);margin-top:10px;max-width:54em"><b>Sobre foto:</b> escolha a versão pelo tom da área onde a logo vai (clara: azul ou rosa; escura: branca ou verde) e use uma área lisa, sem detalhes. Se a logo não ficar nítida, escureça ou clareie a foto, nunca altere a logo.</p>
+
+    <h3 style="font-size:1.25rem;margin:40px 0 6px">Erros mais comuns</h3>
+    <p style="font-size:.88rem;color:var(--muted);max-width:54em;margin-bottom:14px">Estes 12 casos são os que mais aparecem em peças feitas fora do kit. Nenhum é permitido.</p>
+    <div class="bads"><div class="bt"><div class="st" style="background:#fff"><img src="assets/logos/mangos-logo-azul-500.png?v=5" alt="" width="130" height="25" style="transform:scale(1.45,.62)" class="" loading="lazy"></div><div class="cap"><b>Esticada ou achatada</b><small>Sempre proporcional.</small></div></div><div class="bt"><div class="st" style="background:#fff"><img src="assets/logos/mangos-logo-azul-500.png?v=5" alt="" width="130" height="25" style="transform:rotate(-12deg)" class="" loading="lazy"></div><div class="cap"><b>Girada ou inclinada</b><small>Sempre na horizontal.</small></div></div><div class="bt"><div class="st" style="background:#fff"><img src="assets/logos/mangos-logo-azul-500.png?v=5" alt="" width="130" height="25" style="filter:drop-shadow(5px 6px 3px rgba(0,0,0,.55))" class="" loading="lazy"></div><div class="cap"><b>Com sombra</b><small>Sem sombra, brilho ou 3D.</small></div></div><div class="bt"><div class="st" style="background:#fff"><img src="assets/logos/mangos-logo-rosa-500.png?v=5" alt="" width="130" height="25" style="filter:drop-shadow(2px 0 0 #111) drop-shadow(-2px 0 0 #111) drop-shadow(0 2px 0 #111) drop-shadow(0 -2px 0 #111)" class="" loading="lazy"></div><div class="cap"><b>Com contorno</b><small>Sem contorno nem borda.</small></div></div><div class="bt"><div class="st" style="background:#fff"><img src="assets/logos/mangos-logo-rosa-500.png?v=5" alt="" width="130" height="25" style="filter:hue-rotate(38deg) saturate(1.2)" class="" loading="lazy"></div><div class="cap"><b>Cor inventada</b><small>Só azul, rosa, branca ou verde.</small></div></div><div class="bt"><div class="st" style="background:#111"><img src="assets/logos/mangos-logo-verde-500.png?v=5" alt="" width="130" height="25" style="filter:drop-shadow(0 0 9px #b7fe00) drop-shadow(0 0 4px #b7fe00)" class="" loading="lazy"></div><div class="cap"><b>Com brilho (neon)</b><small>A cor já é viva. Sem efeitos.</small></div></div><div class="bt"><div class="st" style="background:#fff"><img src="assets/logos/mangos-logo-verde-500.png?v=5" alt="" width="130" height="25" style="" class="" loading="lazy"></div><div class="cap"><b>Verde em fundo claro</b><small>O verde só vai em fundo escuro.</small></div></div><div class="bt"><div class="st" style="background:#111"><img src="assets/logos/mangos-logo-azul-500.png?v=5" alt="" width="130" height="25" style="" class="" loading="lazy"></div><div class="cap"><b>Azul em fundo escuro</b><small>Sem contraste: use a branca.</small></div></div><div class="bt"><div class="st" style="background:#b7fe00"><img src="assets/logos/mangos-logo-rosa-500.png?v=5" alt="" width="130" height="25" style="" class="" loading="lazy"></div><div class="cap"><b>Rosa sobre verde</b><small>Cores vibram juntas.</small></div></div><div class="bt"><div class="st" style="background:repeating-linear-gradient(45deg,#d8d8e4 0 8px,#f5f5f5 8px 16px)"><img src="assets/logos/mangos-logo-azul-500.png?v=5" alt="" width="130" height="25" style="" class="" loading="lazy"></div><div class="cap"><b>Fundo com textura</b><small>Fundo liso ou foto com área limpa.</small></div></div><div class="bt"><div class="st" style="background:#fff"><span style="font-family:Georgia,serif;font-style:italic;font-size:2rem;color:#010146;letter-spacing:.5px">mangos.</span></div><div class="cap"><b>Digitada em outra fonte</b><small>Nunca escrever: use o arquivo.</small></div></div><div class="bt"><div class="st" style="background:#fff"><div style="width:92px;overflow:hidden"><img src="assets/logos/mangos-logo-azul-500.png?v=5" alt="" width="130" height="25" style="width:150px;max-width:none"></div></div><div class="cap"><b>Cortada</b><small>A logo sempre inteira, com respiro.</small></div></div></div>
+
+    <div class="grid g2" style="margin-top:40px;align-items:start">
+      <div>
+        <h3 style="font-size:1.25rem;margin-bottom:6px">Respiro e tamanho mínimo</h3>
+        <p style="font-size:.88rem;color:var(--muted);margin-bottom:14px">Ao redor da logo, mantenha uma área livre do tamanho do ponto final (círculos rosa). Nada entra nessa área: textos, bordas ou outras imagens.</p>
+        <div class="clr" style="--d:20px;--w:300px"><img src="assets/logos/mangos-logo-azul-500.png?v=5" alt="Logo com a área de respiro marcada" width="300" height="57"><i class="t"></i><i class="b"></i><i class="l"></i><i class="r"></i></div>
+        <p style="font-size:.84rem;color:var(--muted);margin-top:12px"><b>Tamanho mínimo:</b> 90 px de largura no digital e 20 mm no impresso. Abaixo disso, use o símbolo "m·".</p>
+      </div>
+      <div>
+        <h3 style="font-size:1.25rem;margin-bottom:6px">Valores errados que parecem certos</h3>
+        <p style="font-size:.88rem;color:var(--muted);margin-bottom:14px">Cores "parecidas" são a principal fonte de erro. Copie o código da marca; não aproxime.</p>
+        <div class="tw"><table class="tbl tokens"><thead><tr><th>Errado</th><th>Por que</th><th>Use</th></tr></thead><tbody><tr><td><span class="sw2"><i style="background:#A3E635"></i><b>#A3E635</b></span></td><td>Verde de outra paleta (já apareceu em um pedido de uniformes)</td><td><span class="sw2"><i style="background:#B7FE00"></i><b>#B7FE00</b></span></td></tr><tr><td><span class="sw2"><i style="background:#44D62C"></i><b>Pantone 802 C</b></span></td><td>Verde neon de catálogo, bem mais verde que a marca</td><td><span class="sw2"><i style="background:#B7FE00"></i><b>#B7FE00</b></span></td></tr><tr><td><span class="sw2"><i style="background:#E91E63"></i><b>#E91E63</b></span></td><td>Rosa "padrão" de ferramentas e do Material Design</td><td><span class="sw2"><i style="background:#DB0063"></i><b>#DB0063</b></span></td></tr><tr><td><span class="sw2"><i style="background:#FF0080"></i><b>#FF0080</b></span></td><td>Magenta puro, mais frio e saturado</td><td><span class="sw2"><i style="background:#DB0063"></i><b>#DB0063</b></span></td></tr><tr><td><span class="sw2"><i style="background:#0000FF"></i><b>#0000FF</b></span></td><td>Azul royal puro; a marca usa azul-noite</td><td><span class="sw2"><i style="background:#010146"></i><b>#010146</b></span></td></tr><tr><td><span class="sw2"><i style="background:#000000"></i><b>#000000</b></span></td><td>Preto puro em texto e fundos de tela</td><td><span class="sw2"><i style="background:#1A1A1A"></i><b>#1A1A1A (texto) · #0B0B27 (fundo escuro)</b></span></td></tr></tbody></table></div>
+      </div>
+    </div>
+
+    <h3 style="margin:46px 0 14px;font-size:1.25rem">Resumo das regras</h3>
     <div class="ex">
       <div class="e good bg-w"><img src="assets/logos/mangos-logo-azul-500.png?v=3" alt=""></div>
       <div class="e good bg-n" style="border-color:var(--navy)"><img src="assets/logos/mangos-logo-verde-500.png?v=3" alt=""></div>
@@ -1018,7 +1197,7 @@ Enviar prova física (ou foto do silk no tecido) para aprovação antes de produ
       <div class="do ok"><span class="i">✓</span><div><b>Respiro igual ao ponto</b><p>Mantenha ao redor do logo uma área livre equivalente ao diâmetro do ponto final do "mangos.".</p></div></div>
       <div class="do no"><span class="i">✕</span><div><b>Sem efeitos</b><p>Nada de sombra, contorno, brilho, degradê ou transparência sobre o logo.</p></div></div>
       <div class="do ok"><span class="i">✓</span><div><b>Tamanho mínimo</b><p>Logo: 90 px de largura no digital e 20 mm no impresso. Abaixo disso, use o "m." (favicon).</p></div></div>
-      <div class="do no"><span class="i">✕</span><div><b>Cores fora da paleta</b><p>Apenas #010146, #db0063, #b7fe00 e os neutros. Não recolora, não redesenhe, não troque a fonte.</p></div></div>
+      <div class="do no"><span class="i">✕</span><div><b>Cores fora da paleta</b><p>Apenas #010146, #db0063, #b7fe00 e os neutros (nas interfaces digitais em modo escuro, as cores da seção Modo escuro). Não recolora, não redesenhe, não troque a fonte.</p></div></div>
     </div>
 
     <h3 style="margin:42px 0 14px">Tom de voz</h3>
@@ -1027,15 +1206,118 @@ Enviar prova física (ou foto do silk no tecido) para aprovação antes de produ
       <div class="card"><h3>Transparente</h3><p>Diga o que é, quanto custa e como funciona. Evite promessas de aprovação garantida.</p><em>"Sem letra miúda."</em></div>
       <div class="card"><h3>Próximo</h3><p>Batatais/SP é a casa, o Brasil é o alcance. Acolhedor, positivo, sem exagero.</p><em>"você acredita, a gente realiza!"</em></div>
     </div>
-    <p style="font-size:.82rem;color:var(--muted);margin-top:16px;max-width:54em">O slogan é sempre escrito em minúsculas na primeira palavra, exatamente como no site: <b>você acredita, a gente realiza!</b> Em peças de seguros, mantenha as informações legais (SUSEP) visíveis e evite prometer coberturas ou condições que dependam da seguradora.</p>
+    <p style="font-size:.82rem;color:var(--muted);margin-top:16px;max-width:54em">O slogan é sempre escrito com <b>"você" em minúsculo</b>, exatamente assim: <b>você acredita, a gente realiza!</b> Vale também no início de frase, título, capa e imagem. Nunca "Você acredita". Em peças de seguros, mantenha as informações legais (SUSEP) visíveis e evite prometer coberturas ou condições que dependam da seguradora.</p>
+  </div>
+</section>
+
+<!-- USO COM IA -->
+<section id="ia">
+  <div class="wrap">
+    <div class="sec-h">
+      <span class="ey">11 · Uso com IA</span>
+      <h2>Materiais gerados por IA, sem distorcer a marca.</h2>
+      <p>Ferramentas de IA erram logo, letras, cores e dados. Use os prompts abaixo e revise com o checklist antes de publicar.</p>
+    </div>
+
+    <div class="rules" style="margin-top:0">
+      <div class="do ok"><span class="i">1</span><div><b>A IA nunca desenha a logo</b><p>Peça um espaço reservado e insira depois o arquivo oficial do kit.</p></div></div>
+      <div class="do ok"><span class="i">2</span><div><b>Imagem sem texto e sem logo</b><p>Gere só o fundo ou a ilustração. Textos e logo entram em um editor, com a fonte e os arquivos oficiais.</p></div></div>
+      <div class="do ok"><span class="i">3</span><div><b>Cores por código</b><p>Cole os valores no prompt e confira depois com o conta-gotas: a IA costuma aproximar.</p></div></div>
+      <div class="do ok"><span class="i">4</span><div><b>Revisão obrigatória</b><p>Passe o checklist abaixo. Em peça de crédito ou seguro, confira promessas, dados e números.</p></div></div>
+    </div>
+
+    <h3 style="font-size:1.25rem;margin:36px 0 14px">Como usar</h3>
+    <div class="steps4">
+      <div class="st4"><em>1</em><b>Cole o prompt mestre</b>No início da conversa, antes de pedir qualquer peça.</div>
+      <div class="st4"><em>2</em><b>Peça o conteúdo</b>Imagem sem logo e sem texto, ou o texto com o prompt de texto.</div>
+      <div class="st4"><em>3</em><b>Monte com os arquivos do kit</b>Insira a logo, a fonte Montserrat e as cores oficiais.</div>
+      <div class="st4"><em>4</em><b>Revise com o checklist</b>Só publique depois de marcar todos os itens.</div>
+    </div>
+
+    <div class="pbox"><div class="ph"><h3>Prompt mestre</h3><button class="btn btn-navy btn-sm" type="button" data-copy-target="p1"><svg class="ic"><use href="#i-copy"/></svg>Copiar</button><p>Cole no começo da conversa. Funciona em ChatGPT, Claude, Gemini, Canva e similares.</p></div><div class="code" id="p1">CONTEXTO DA MARCA
+Você vai criar materiais para a Mangos, correspondente bancário e corretora de seguros de Batatais/SP, com atendimento em todo o Brasil.
+Slogan, exatamente assim: "você acredita, a gente realiza!" (sempre "você" em minúsculo, mesmo no início de frase, título ou imagem; com exclamação no final).
+Tom de voz: humano, transparente, próximo e positivo, sem exagero. Frases curtas; use "você" em vez de "o cliente".
+Nunca prometa aprovação garantida, taxas, prazos ou coberturas (dependem da instituição ou da seguradora). Não invente números, depoimentos, taxas, selos, endereços ou telefones.
+
+LOGO (REGRA MAIS IMPORTANTE)
+- NÃO desenhe, escreva, recrie, estilize nem "adapte" a logo. Deixe um espaço vazio reservado para ela: a logo oficial será inserida depois, como arquivo.
+- O nome da logo é "mangos." (minúsculo, com ponto final). Em texto corrido escreva "Mangos".
+- Nunca escreva "mangos." em outra fonte para imitar a logo.
+
+CORES (use exatamente estes valores, sem aproximar)
+- Azul noturno #010146 · Rosa #DB0063 · Verde-limão #B7FE00 · Branco #FFFFFF
+- Neutros: cinza claro #F5F5F5 · texto #1A1A1A · texto suave #4D4D6E · linha #E4E4EC
+- Modo escuro: fundo #0B0B27 · cartões #15153D · cinza #1C1C4A · azul de botões #23237A · títulos #EEF0FF · texto #E7E7F3 · secundário #AEB0CF · rosa #FF4593
+- Não use nenhuma outra cor nem tons "parecidos". Sem degradês coloridos (exceção: faixa fina institucional rosa &gt; laranja &gt; amarelo &gt; verde &gt; azul, só como separador).
+- Texto sobre verde-limão: sempre azul-escuro #010146. Texto sobre azul: branco. Texto sobre rosa: branco.
+- Verde-limão só em fundo escuro (azul, preto, cinza escuro) ou sobre o rosa #DB0063 em logo e elementos grandes. Nunca em fundo branco ou claro.
+
+TIPOGRAFIA
+- Somente Montserrat: títulos ExtraBold (800), corpo Regular (400), chamadas Bold (700).
+
+ESTILO
+- Visual limpo, fundos lisos, muito respiro, cantos arredondados, sombras leves. Sem efeitos 3D, brilhos, texturas ou ícones de dinheiro voando.
+- Círculos finos e anéis em marca d'água são permitidos como detalhe decorativo.
+- Pessoas reais, diversas, sorrindo, em ambientes acolhedores.
+- Contraste: texto normal mínimo 4,5:1; texto grande mínimo 3:1.
+
+TEXTO
+- Português do Brasil, com acentuação correta. Confira todo texto que aparecer na peça, letra por letra.
+- Use somente os dados oficiais: mangosassessoria.com.br · (16) 3662-0186 · mangos@mangosassessoria.com.br · Rua Major Antônio Cândido, 170, Centro, Batatais/SP · segunda a sexta, 8h às 18h.
+- CNPJ 25.434.104/0001-35 e SUSEP nº 242160170: use apenas quando a peça exigir e copie exatamente.
+
+ENTREGA
+- Ao final, liste as cores (hex) e a fonte usadas e confirme que NÃO desenhou a logo.
+- Se faltar informação, pergunte em vez de inventar.</div></div>
+    <div class="pbox"><div class="ph"><h3>Prompt para imagem (sem logo e sem texto)</h3><button class="btn btn-navy btn-sm" type="button" data-copy-target="p2"><svg class="ic"><use href="#i-copy"/></svg>Copiar</button><p>Troque os trechos entre colchetes. Depois de gerar, aplique logo e textos em um editor.</p></div><div class="code" id="p2">Crie apenas a imagem de fundo ou ilustração, SEM texto, SEM letras, SEM números, SEM logotipo e SEM marca d'água. Deixe uma área lisa e limpa de [ex.: terço superior esquerdo] reservada para eu inserir a logo e o texto depois.
+
+Paleta dominante: azul-noite profundo (#010146 ou #0B0B27) com acentos pontuais em rosa (#DB0063) e verde-limão (#B7FE00); ou fundo branco/cinza muito claro (#F5F5F5) com acentos em azul (#010146) e rosa (#DB0063). Nenhuma outra cor saturada.
+Estilo: limpo, moderno, fundos lisos, muito respiro, cantos arredondados, sombras leves. Pode ter círculos e anéis finos em marca d'água. Sem 3D, sem brilho, sem textura, sem ícones de dinheiro.
+Pessoas (se houver): reais, diversas, sorrindo, ambiente acolhedor, mãos e rostos naturais.
+Formato: [ex.: 1080x1350, Instagram feed].
+
+Importante: o modelo não reproduz cores exatas nem escreve texto de forma confiável. Por isso, depois de gerar, aplique logo, textos e cores oficiais em um editor (Canva, Figma, Photoshop) usando os arquivos do kit.</div></div>
+    <div class="pbox"><div class="ph"><h3>Prompt para texto</h3><button class="btn btn-navy btn-sm" type="button" data-copy-target="p3"><svg class="ic"><use href="#i-copy"/></svg>Copiar</button><p>Para posts, anúncios, e-mails e roteiros.</p></div><div class="code" id="p3">Escreva o texto para [peça: post, anúncio, e-mail, roteiro] da Mangos, correspondente bancário e corretora de seguros de Batatais/SP.
+Objetivo: [objetivo]. Público: [público]. Produto: [crédito, seguro, consórcio].
+Tom: humano, transparente, próximo, positivo, frases curtas, "você" em vez de "o cliente". Português do Brasil com acentuação correta.
+Slogan (se couber), exatamente: "você acredita, a gente realiza!"
+Não prometa aprovação garantida, taxas, prazos ou coberturas. Não invente números, depoimentos nem dados. Use apenas os contatos oficiais: mangosassessoria.com.br · (16) 3662-0186.
+Entregue 3 opções curtas e aponte qualquer informação que eu preciso confirmar.</div></div>
+
+    <h3 style="font-size:1.25rem;margin:46px 0 14px">Checklist de revisão</h3>
+    <ul class="ck2"><li><div><b>A logo é o arquivo oficial do kit?</b>Nunca a logo gerada pela IA. Compare letra por letra com o arquivo.</div></li><li><div><b>O nome está como "mangos." (minúsculo, com ponto)?</b>Sem acento, sem maiúscula, sem fonte diferente.</div></li><li><div><b>As cores batem com o código?</b>Use o conta-gotas e confira o hex: #010146, #DB0063, #B7FE00.</div></li><li><div><b>A fonte é Montserrat?</b>Títulos ExtraBold, corpo Regular. Sem fontes decorativas.</div></li><li><div><b>O verde-limão está só em fundo escuro (ou no rosa, em logo grande)?</b>Nunca em fundo branco ou claro.</div></li><li><div><b>O texto tem contraste suficiente?</b>Normal 4,5:1; grande 3:1. Texto sobre verde é azul-escuro.</div></li><li><div><b>Todo texto da imagem está correto, sem letras trocadas?</b>Leia palavra por palavra. A IA costuma errar acentos e letras.</div></li><li><div><b>O slogan está exatamente como "você acredita, a gente realiza!"?</b>Sempre "você" minúsculo, mesmo no início de título ou imagem. Sem alterar palavras.</div></li><li><div><b>Contatos, CNPJ e SUSEP estão iguais aos oficiais?</b>Se a IA "completou" algum número, apague e copie do kit.</div></li><li><div><b>Não há promessa de aprovação, taxa, prazo ou cobertura?</b>Peças de crédito e seguro precisam de cuidado extra.</div></li><li><div><b>Não há selos, logos de bancos ou depoimentos inventados?</b>Só use logos de parceiros autorizados, com o arquivo oficial deles.</div></li><li><div><b>Pessoas, mãos e objetos estão naturais, sem deformações?</b>Olhe dedos, rostos, texto em placas e fundos.</div></li><li><div><b>Sem sombra, brilho, contorno ou efeito na logo?</b>Logo sempre limpa, proporcional e com respiro.</div></li></ul>
+
+    <h3 style="font-size:1.25rem;margin:46px 0 14px">O que a IA costuma errar</h3>
+    <div class="iaerr"><div class="card"><b>Logo inventada</b><p>A IA redesenha o "mangos." com letras e ponto diferentes.</p></div><div class="card"><b>Letras trocadas</b><p>Palavras com letras erradas, acentos faltando ou textos sem sentido.</p></div><div class="card"><b>Cores "parecidas"</b><p>Verde mais amarelado, rosa magenta, azul royal em vez do azul noturno.</p></div><div class="card"><b>Fonte diferente</b><p>Troca a Montserrat por uma fonte parecida ou decorativa.</p></div><div class="card"><b>Dados inventados</b><p>Telefones, CNPJ, SUSEP, taxas, selos e depoimentos que não existem.</p></div><div class="card"><b>Efeitos demais</b><p>Brilhos, 3D, sombras pesadas e dinheiro voando.</p></div><div class="card"><b>Mãos e rostos</b><p>Dedos a mais, rostos deformados, olhares estranhos.</p></div><div class="card"><b>Logos de terceiros</b><p>Cria marcas de bancos e seguradoras que não são as oficiais.</p></div></div>
+
+    <h3 style="font-size:1.25rem;margin:46px 0 12px">Arquivos</h3>
+    <div class="chips">
+      <a class="btn btn-navy btn-sm" href="assets/ia/mangos-prompt-ia.txt" download><svg class="ic"><use href="#i-dl"/></svg>Prompts e checklist (.txt)</a>
+      <a class="btn btn-line btn-sm" href="assets/ia/mangos-marca.json" download>Cores, fonte e regras (.json)</a>
+      <a class="chip" href="downloads/mangos-ia.zip" download>Pacote de IA (.zip)</a>
+    </div>
+    <p style="font-size:.8rem;color:var(--muted);margin-top:12px;max-width:54em">O arquivo .json traz as cores, a fonte e as regras em formato de dados, para ferramentas e equipes de desenvolvimento usarem direto.</p>
+  </div>
+</section>
+
+<!-- LINKS -->
+<section id="links" class="alt">
+  <div class="wrap">
+    <div class="sec-h">
+      <span class="ey">Compartilhar</span>
+      <h2>Links para enviar.</h2>
+      <p>Cada link abre só aquela parte do kit. Ex.: mande o de Uniformes para a gráfica e a pessoa cai direto nele, sem rolar a página inteira.</p>
+    </div>
+    <div class="lks"><div class="lk"><div><b>Quem somos</b><span class="url">kit.mangosassessoria.com.br/quem-somos/</span></div><div class="chips"><button class="btn btn-navy btn-sm" type="button" data-copyurl="marca"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Copiar link</button><a class="chip" href="?ver=quem-somos">Abrir</a></div></div><div class="lk"><div><b>Logos</b><span class="url">kit.mangosassessoria.com.br/logos/</span></div><div class="chips"><button class="btn btn-navy btn-sm" type="button" data-copyurl="logos"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Copiar link</button><a class="chip" href="?ver=logos">Abrir</a></div></div><div class="lk"><div><b>Favicon e ícones</b><span class="url">kit.mangosassessoria.com.br/favicon/</span></div><div class="chips"><button class="btn btn-navy btn-sm" type="button" data-copyurl="favicon"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Copiar link</button><a class="chip" href="?ver=favicon">Abrir</a></div></div><div class="lk"><div><b>Foto de perfil</b><span class="url">kit.mangosassessoria.com.br/foto-de-perfil/</span></div><div class="chips"><button class="btn btn-navy btn-sm" type="button" data-copyurl="perfil"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Copiar link</button><a class="chip" href="?ver=foto-de-perfil">Abrir</a></div></div><div class="lk"><div><b>Redes sociais</b><span class="url">kit.mangosassessoria.com.br/redes-sociais/</span></div><div class="chips"><button class="btn btn-navy btn-sm" type="button" data-copyurl="redes"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Copiar link</button><a class="chip" href="?ver=redes-sociais">Abrir</a></div></div><div class="lk"><div><b>Cores</b><span class="url">kit.mangosassessoria.com.br/cores/</span></div><div class="chips"><button class="btn btn-navy btn-sm" type="button" data-copyurl="cores"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Copiar link</button><a class="chip" href="?ver=cores">Abrir</a></div></div><div class="lk"><div><b>Modo escuro</b><span class="url">kit.mangosassessoria.com.br/modo-escuro/</span></div><div class="chips"><button class="btn btn-navy btn-sm" type="button" data-copyurl="escuro"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Copiar link</button><a class="chip" href="?ver=modo-escuro">Abrir</a></div></div><div class="lk"><div><b>Tipografia</b><span class="url">kit.mangosassessoria.com.br/tipografia/</span></div><div class="chips"><button class="btn btn-navy btn-sm" type="button" data-copyurl="tipografia"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Copiar link</button><a class="chip" href="?ver=tipografia">Abrir</a></div></div><div class="lk"><div><b>Uniformes</b><span class="url">kit.mangosassessoria.com.br/uniformes/</span></div><div class="chips"><button class="btn btn-navy btn-sm" type="button" data-copyurl="uniformes"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Copiar link</button><a class="chip" href="?ver=uniformes">Abrir</a></div></div><div class="lk"><div><b>Uso da marca</b><span class="url">kit.mangosassessoria.com.br/uso-da-marca/</span></div><div class="chips"><button class="btn btn-navy btn-sm" type="button" data-copyurl="uso"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Copiar link</button><a class="chip" href="?ver=uso-da-marca">Abrir</a></div></div><div class="lk"><div><b>Uso com IA</b><span class="url">kit.mangosassessoria.com.br/uso-com-ia/</span></div><div class="chips"><button class="btn btn-navy btn-sm" type="button" data-copyurl="ia"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Copiar link</button><a class="chip" href="?ver=uso-com-ia">Abrir</a></div></div><div class="lk"><div><b>Contato</b><span class="url">kit.mangosassessoria.com.br/contato/</span></div><div class="chips"><button class="btn btn-navy btn-sm" type="button" data-copyurl="contato"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Copiar link</button><a class="chip" href="?ver=contato">Abrir</a></div></div></div>
   </div>
 </section>
 
 <!-- CONTATO -->
-<section id="contato">
+<section id="contato" class="alt">
   <div class="wrap">
     <div class="sec-h">
-      <span class="ey">11 · Dados e canais oficiais</span>
+      <span class="ey">12 · Dados e canais oficiais</span>
       <h2>Informações para usar em qualquer material.</h2>
     </div>
     <div class="ct-grid">
@@ -1075,21 +1357,51 @@ Enviar prova física (ou foto do silk no tecido) para aprovação antes de produ
   mb.addEventListener('click',function(){setMenu(mb.getAttribute('aria-expanded')!=='true')});
   dr.addEventListener('click',function(e){if(e.target===dr||e.target.closest('a'))setMenu(false)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
-  addEventListener('resize',function(){if(innerWidth>=1180)setMenu(false)});
+  addEventListener('resize',function(){if(innerWidth>=1400)setMenu(false)});
   var links=document.querySelectorAll('.nav a,.drawer a.it'),secs=[].slice.call(document.querySelectorAll('main section[id]'));
   function spy(){
-    var y=scrollY+120,cur='';
-    secs.forEach(function(sc){if(sc.offsetTop<=y)cur=sc.id});
+    var y=scrollY+120,cur=foco||'';
+    if(!foco)secs.forEach(function(sc){if(sc.offsetParent&&sc.offsetTop<=y)cur=sc.id});
     links.forEach(function(a){var on=cur&&a.getAttribute('href')==='#'+cur;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
   }
   spy();addEventListener('scroll',spy,{passive:true});
   var t=document.getElementById('toast'),tt;
   function toast(m){t.textContent=m||'Copiado!';t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},1600)}
-  function copy(txt){
-    if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(txt).then(function(){toast()},function(){toast('Não foi possível copiar')})}
+  function copy(txt,msg){
+    if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(txt).then(function(){toast(msg)},function(){toast('Não foi possível copiar')})}
     var a=document.createElement('textarea');a.value=txt;a.style.position='fixed';a.style.opacity=0;document.body.appendChild(a);a.select();
-    try{document.execCommand('copy');toast()}catch(e){toast('Não foi possível copiar')}a.remove();
+    try{document.execCommand('copy');toast(msg)}catch(e){toast('Não foi possível copiar')}a.remove();
   }
+  /* links por assunto, modo foco e compartilhar */
+  var SLUG={marca:"quem-somos",logos:"logos",favicon:"favicon",perfil:"foto-de-perfil",redes:"redes-sociais",cores:"cores",escuro:"modo-escuro",tipografia:"tipografia",uniformes:"uniformes",uso:"uso-da-marca",ia:"uso-com-ia",contato:"contato"};
+  var NOME={marca:"Quem somos",logos:"Logos",favicon:"Favicon e ícones",perfil:"Foto de perfil",redes:"Redes sociais",cores:"Cores",escuro:"Modo escuro",tipografia:"Tipografia",uniformes:"Uniformes",uso:"Uso da marca",ia:"Uso com IA",contato:"Contato"};
+  var foco=document.documentElement.getAttribute('data-foco');
+  var BASE=location.origin+location.pathname.replace(/[^\/]*$/,'');
+  function urlDe(id){return BASE+SLUG[id]+'/'}
+  function compartilhar(id){
+    var u=urlDe(id);
+    if(navigator.share&&window.matchMedia&&matchMedia('(pointer:coarse)').matches){navigator.share({title:NOME[id]+' · Kit de Marca Mangos',url:u}).catch(function(){})}
+    else copy(u,'Link copiado!');
+  }
+  document.querySelectorAll('.drawer a.it').forEach(function(a){var id=(a.getAttribute('href')||'').slice(1);if(SLUG[id])a.setAttribute('href','?ver='+SLUG[id])});
+  if(foco){
+    document.title=NOME[foco]+' · Kit de Marca Mangos';
+    var ft=document.querySelector('.fb-title');if(ft)ft.textContent=NOME[foco];
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){var id=a.getAttribute('href').slice(1);if(SLUG[id])a.setAttribute('href','?ver='+SLUG[id])});
+    var lg=document.querySelector('.logo');if(lg)lg.setAttribute('href','./');
+    scrollTo(0,0);
+  }
+  secs.forEach(function(sc){
+    var id=sc.id,sh=sc.querySelector('.sec-h');if(!SLUG[id]||!sh)return;
+    var b=document.createElement('button');b.type='button';b.className='shr';b.setAttribute('data-share',id);
+    b.setAttribute('aria-label','Compartilhar o link de '+NOME[id]);b.innerHTML='<svg class="ic" aria-hidden="true"><use href="#i-share"/></svg><span>Compartilhar</span>';sh.appendChild(b);
+  });
+  var fbs=document.getElementById('fbShare');if(fbs&&foco)fbs.addEventListener('click',function(){compartilhar(foco)});
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('[data-share]');if(a){compartilhar(a.getAttribute('data-share'));return}
+    var u=e.target.closest('[data-copyurl]');if(u){copy(urlDe(u.getAttribute('data-copyurl')),'Link copiado!')}
+  });
+  spy();
   var SILK={preta:[["verde","#b7fe00","Verde neon"],["branco","#ffffff","Branco"],["rosa","#db0063","Rosa"]],branca:[["azul","#010146","Azul noturno"],["rosa","#db0063","Rosa"]],azul:[["branco","#ffffff","Branco"],["verde","#b7fe00","Verde neon"]]};
   document.querySelectorAll('.um').forEach(function(card){
     var img=card.querySelector('.stage img'),m=card.getAttribute('data-modelo'),tec='preta',silk='verde',box=card.querySelector('.silkdots');

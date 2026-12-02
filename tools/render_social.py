@@ -66,7 +66,7 @@ h1 b{{color:#b7fe00;font-weight:800}}
 .s i{{width:{dd}px;height:{dd}px;border-radius:50%;background:#db0063;display:inline-block}}
 .bar{{position:absolute;left:0;right:0;top:0;height:{bar}px;background:linear-gradient(90deg,#db0063,#ff6b35 25%,#ffbe00 50%,#b7fe00 75%,#010146);z-index:3}}
 </style></head><body><div class="bar"></div>{rings}
-<div class="c"><img src="{logo}"><h1>Você acredita,<br><b>a gente realiza!</b></h1>
+<div class="c"><img src="{logo}"><h1>você acredita,<br><b>a gente realiza!</b></h1>
 <div class="s"><i></i>Correspondente bancário e corretora de seguros · Batatais/SP</div></div></body></html>"""
 
 def capa(W, H, cx, lh, fs, ss, name, one_line=False):
