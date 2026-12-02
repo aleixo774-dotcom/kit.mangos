@@ -1,0 +1,208 @@
+"""Banners de lona do escritório (80 x 120 cm, proporção 2:3), no kit de marca 2026.
+Gera banners/*.png (prévia, 1600x2400) e banners/*.pdf (vetorial, para a gráfica).
+Uso: CHROMIUM=<caminho> python3 tools/build_banners.py
+(requer Playwright e segno)"""
+from playwright.sync_api import sync_playwright
+from urllib.parse import quote
+import os, base64, segno, math
+
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+A, OUT = f"{R}/assets", f"{R}/banners"
+os.makedirs(OUT, exist_ok=True)
+W, H = 1600, 2400
+FONT = '<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">'
+
+AZUL, ROSA, LIMA, BRANCO = "#010146", "#DB0063", "#B7FE00", "#FFFFFF"
+ZAP = "551636620186"
+FONE, SITE, INSTA = "(16) 3662-0186", "mangosassessoria.com.br", "@mangosoficial"
+END = "Rua Major Antônio Cândido, 170 · Centro · Batatais/SP"
+
+
+def b64(p, mime="image/png"):
+    return f"data:{mime};base64," + base64.b64encode(open(p, "rb").read()).decode()
+
+
+def qr(msg, cor):
+    q = segno.make(f"https://wa.me/{ZAP}?text={quote(msg)}", error="m", micro=False)
+    return q.svg_inline(scale=1, dark=cor, light=None, border=0, omitsize=True)
+
+
+# ---- ícones (traço, 24x24) ----
+IC = {
+    "maleta": '<rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 13h18"/>',
+    "pessoa": '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/>',
+    "calendario": '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.6"/>',
+    "casa": '<path d="M4 11 12 4l8 7v8.5a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',
+    "escudo": '<path d="M12 3.5 19 6v5.5c0 4.3-2.9 7.6-7 9-4.1-1.4-7-4.7-7-9V6z"/><path d="m9 12 2.2 2.2L15.2 10"/>',
+    "predio": '<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8h2M13 8h2M9 12h2M13 12h2M10 20.5v-4h4v4"/>',
+    "etiqueta": '<path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7a1 1 0 0 1 .7.3l7.3 7.3a1 1 0 0 1 0 1.4l-7.7 7.7a1 1 0 0 1-1.4 0L3.8 12.9a1 1 0 0 1-.3-.7z"/><circle cx="8.3" cy="8.3" r="1.4"/>',
+    "telas": '<rect x="2.5" y="5" width="14" height="10" rx="1.8"/><path d="M6.5 19h6M9.5 15v4"/><rect x="17.5" y="9" width="4" height="9" rx="1.2"/>',
+    "raio": '<path d="M13 2.5 5 13.5h6l-1 8 8-11h-6z"/>',
+}
+
+
+def ic(nome, cor, sw=1.8):
+    return (f'<svg viewBox="0 0 24 24" fill="none" stroke="{cor}" stroke-width="{sw}" stroke-linecap="round" '
+            f'stroke-linejoin="round">{IC[nome]}</svg>')
+
+
+def ring(cx, cy, d, cor, op, dashed=False, bw=3, dot=None):
+    st = "dashed" if dashed else "solid"
+    h = (f'<div style="position:absolute;left:{cx-d/2:.0f}px;top:{cy-d/2:.0f}px;width:{d:.0f}px;height:{d:.0f}px;'
+         f'border-radius:50%;border:{bw}px {st} {cor};opacity:{op}"></div>')
+    if dot:
+        ang, c, dd = dot
+        x = cx + d/2*math.cos(math.radians(ang)); y = cy + d/2*math.sin(math.radians(ang))
+        h += f'<div style="position:absolute;left:{x-dd/2:.0f}px;top:{y-dd/2:.0f}px;width:{dd}px;height:{dd}px;border-radius:50%;background:{c}"></div>'
+    return h
+
+
+def aneis(tema):
+    """círculos finos em marca d'água (permitidos no kit), nos cantos livres da peça"""
+    if tema == "claro":
+        base, acc, dot2 = AZUL, ROSA, ROSA
+        o = ring(W*0.92, H*0.12, 760, base, .07, bw=4) + ring(W*0.92, H*0.12, 1150, base, .05, bw=4)
+        o += ring(W*0.92, H*0.12, 920, acc, .40, True, 4, dot=(120, acc, 34))
+        o += ring(W*0.02, H*0.62, 620, base, .06, bw=4) + ring(W*0.02, H*0.62, 980, base, .04, bw=4)
+        return o
+    base = BRANCO
+    acc = LIMA if tema == "azul" else LIMA
+    pont = ROSA if tema == "azul" else LIMA
+    o = ""
+    cx, cy = W*0.95, H*0.20
+    for d, op in ((820, .10), (1240, .07), (1700, .05)):
+        o += ring(cx, cy, d, base, op, bw=4)
+    o += ring(cx, cy, 1030, acc, .45, True, 4, dot=(-62, pont, 38))
+    cx, cy = W*0.02, H*0.60
+    for d, op in ((640, .09), (1020, .06)):
+        o += ring(cx, cy, d, base, op, bw=4)
+    o += ring(cx, cy, 830, acc, .30, True, 4)
+    return o
+
+
+CSS = """
+*{margin:0;box-sizing:border-box}
+html,body{width:%(W)spx;height:%(H)spx}
+body{font-family:Montserrat,sans-serif;position:relative;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.a{position:absolute;inset:0;overflow:hidden}
+.c{position:absolute;left:0;top:0;width:%(W)spx;height:%(H)spx;padding:130px 130px 100px;display:flex;flex-direction:column;z-index:2}
+.logo{height:auto;display:block}
+.faixa{position:absolute;left:0;right:0;top:0;height:14px;z-index:5;background:linear-gradient(90deg,#db0063,#ff6b35 25%%,#ffbe00 50%%,#b7fe00 75%%,#010146)}
+.tag{display:inline-flex;align-items:center;gap:22px;align-self:flex-start;font-weight:800;font-size:46px;letter-spacing:.06em;padding:26px 50px;border-radius:100px}
+.tag i{width:20px;height:20px;border-radius:50%%;background:currentColor;display:block}
+h1{font-weight:800;letter-spacing:-.035em;line-height:1.02}
+.sub{font-weight:700;line-height:1.3}
+.cards{display:flex;gap:28px}
+.card{flex:1;border-radius:40px;padding:34px 32px 32px;display:flex;flex-direction:column;gap:18px;font-weight:700;font-size:38px;line-height:1.2}
+.card svg{width:76px;height:76px;flex:none}
+.cta{border-radius:56px;display:flex;align-items:center;gap:56px;padding:44px 56px}
+.cta .t{flex:1}
+.cta .k{font-weight:700;font-size:42px;line-height:1.2}
+.cta .n{font-weight:800;font-size:100px;letter-spacing:-.03em;line-height:1.05;margin-top:10px;white-space:nowrap}
+.cta .z{font-weight:700;font-size:38px;margin-top:14px;opacity:.95}
+.qr{width:270px;height:270px;border-radius:32px;background:#fff;padding:26px;flex:none;display:flex;flex-direction:column;align-items:center;gap:0}
+.qr svg{width:100%%;height:100%%;display:block}
+.qrl{font-weight:700;font-size:28px;text-align:center;margin-top:12px;line-height:1.2}
+.rod{display:flex;flex-direction:column;gap:14px;font-size:34px;font-weight:600}
+.rod .s{font-weight:800;font-size:46px;letter-spacing:-.01em}
+.rod .l{font-weight:400;font-size:27px;line-height:1.4;opacity:.8}
+""" % dict(W=W, H=H)
+
+
+def pagina(corpo, bg, aneis_html):
+    return (f'<html><head><meta charset="utf-8">{FONT}<style>{CSS}body{{background:{bg}}}</style></head><body>'
+            f'<div class="a">{aneis_html}</div><div class="faixa"></div>{corpo}</body></html>')
+
+
+def hero(tag, l1, l2, sub, legal, msg, tema):
+    """banner de produto em destaque. tema: azul (fundo #010146) ou rosa (fundo #DB0063)"""
+    if tema == "azul":
+        bg, tx, dest, tagbg, tagtx = AZUL, BRANCO, LIMA, LIMA, AZUL
+        logo = "mangos-assinatura-assessoria-financeira-e-seguros-branco-2000.png"
+        card_bg, card_tx, card_ic = "#15153D", BRANCO, LIMA
+        cta_bg, cta_tx, qr_cor = ROSA, BRANCO, AZUL
+    else:
+        bg, tx, dest, tagbg, tagtx = ROSA, BRANCO, LIMA, AZUL, BRANCO
+        logo = "mangos-assinatura-assessoria-financeira-e-seguros-branco-2000.png"
+        card_bg, card_tx, card_ic = BRANCO, AZUL, ROSA
+        cta_bg, cta_tx, qr_cor = AZUL, BRANCO, AZUL
+    cards = "".join(
+        f'<div class="card" style="background:{card_bg};color:{card_tx}">{ic(i, card_ic)}<span>{t}</span></div>'
+        for i, t in (("etiqueta", "Sem taxa para<br>liberar crédito"), ("telas", "Atendimento<br>digital e presencial"),
+                     ("raio", "Resposta<br>rápida")))
+    corpo = f"""<div class="c" style="color:{tx}">
+  <img class="logo" src="{b64(f'{A}/logos/{logo}')}" style="width:900px">
+  <div style="margin-top:90px"><span class="tag" style="background:{tagbg};color:{tagtx}"><i></i>{tag}</span></div>
+  <h1 style="font-size:150px;margin-top:50px">{l1}<br><span style="color:{dest}">{l2}</span></h1>
+  <p class="sub" style="font-size:50px;margin-top:44px;max-width:1340px">{sub}</p>
+  <div style="flex:1"></div>
+  <div class="cards" style="margin-top:40px">{cards}</div>
+  <div class="cta" style="background:{cta_bg};color:{cta_tx};margin-top:36px">
+    <div class="t"><div class="k">Fale com a gente no WhatsApp</div><div class="n">{FONE}</div>
+    <div class="z">{SITE}</div></div>
+    <div><div class="qr">{qr(msg, qr_cor)}</div><div class="qrl">Escaneie e<br>fale com a gente</div></div>
+  </div>
+  <div class="rod" style="margin-top:40px"><div class="s">você acredita, a gente realiza!</div>
+    <div>{END} · {INSTA}</div><div class="l">{legal}</div></div>
+</div>"""
+    return pagina(corpo, bg, aneis(tema))
+
+
+def portfolio():
+    itens = [("maleta", "CONSIGNADO CLT", "Crédito do Trabalhador · carteira assinada", True),
+             ("pessoa", "CONSIGNADO INSS", "Aposentados e pensionistas · servidores e órgãos federais", False),
+             ("calendario", "SAQUE-ANIVERSÁRIO FGTS", "Antecipação do saque-aniversário", False),
+             ("casa", "CONSÓRCIO", "Imóvel, veículo ou serviço", False),
+             ("escudo", "SEGUROS", "Auto, vida, residência, empresa e mais", False)]
+    linhas = ""
+    for i, t, s, d in itens:
+        bg, tt, st, ib, ic_c = (AZUL, BRANCO, "#E7E7F3", ROSA, BRANCO) if d else (BRANCO, AZUL, "#4D4D6E", "#F5F5F5", ROSA)
+        borda = "" if d else "border:3px solid #E4E4EC;"
+        linhas += (f'<div style="display:flex;align-items:center;gap:40px;background:{bg};{borda}border-radius:44px;padding:22px 48px;'
+                   f'box-shadow:0 14px 34px rgba(1,1,70,.08)"><div style="width:118px;height:118px;border-radius:50%;background:{ib};'
+                   f'display:flex;align-items:center;justify-content:center;flex:none"><div style="width:68px;height:68px">{ic(i, ic_c, 1.9)}</div></div>'
+                   f'<div><div style="font-weight:800;font-size:58px;letter-spacing:-.02em;color:{tt};line-height:1.05">{t}</div>'
+                   f'<div style="font-weight:600;font-size:32px;color:{st};margin-top:8px;line-height:1.25">{s}</div></div></div>')
+    msg = "Olá! Vi o banner da Mangos e quero conhecer as soluções."
+    corpo = f"""<div class="c" style="color:{AZUL}">
+  <img class="logo" src="{b64(f'{A}/logos/mangos-assinatura-assessoria-financeira-e-seguros-azul-2000.png')}" style="width:900px">
+  <h1 style="font-size:136px;margin-top:80px">você acredita,<br><span style="color:{ROSA}">a gente realiza!</span></h1>
+  <div style="display:flex;flex-direction:column;gap:22px;margin-top:64px">{linhas}</div>
+  <div style="flex:1;min-height:36px"></div>
+  <div class="cta" style="background:{ROSA};color:{BRANCO}">
+    <div class="t"><div class="k">Fale com a gente no WhatsApp</div><div class="n">{FONE}</div><div class="z">{SITE}</div></div>
+    <div><div class="qr">{qr(msg, AZUL)}</div><div class="qrl">Escaneie e<br>fale com a gente</div></div>
+  </div>
+  <div class="rod" style="margin-top:40px;color:{AZUL}"><div>{END} · {INSTA}</div>
+    <div class="l" style="color:#4D4D6E;opacity:1">Todo crédito sujeito a análise e aprovação da instituição financeira. Taxas, prazos e condições definidos pelos bancos e confirmados antes da contratação.</div></div>
+</div>"""
+    return pagina(corpo, "#F5F5F5", aneis("claro"))
+
+
+PECAS = {
+    "banner-1-consignado-clt": hero(
+        "CONSIGNADO CLT", "Carteira assinada?", "Peça seu consignado.",
+        "Crédito do Trabalhador: parcelas descontadas direto na folha.",
+        "Sujeito a análise de crédito, margem consignável e regras da empresa e da instituição financeira. Taxas e condições definidas pelos bancos e confirmadas antes da contratação.",
+        "Olá! Vi o banner da Mangos e quero saber mais sobre o consignado CLT.", "azul"),
+    "banner-2-consignado-inss": hero(
+        "CONSIGNADO INSS", "Recebe do INSS?", "Peça seu consignado.",
+        "Aposentados e pensionistas: parcelas descontadas direto do benefício.",
+        "Sujeito a análise de crédito, margem consignável e averbação. Taxas e condições definidas pelos bancos e confirmadas antes da contratação.",
+        "Olá! Vi o banner da Mangos e quero saber mais sobre o consignado INSS.", "rosa"),
+    "banner-3-portfolio": portfolio(),
+}
+
+if __name__ == "__main__":
+    with sync_playwright() as p:
+        b = p.chromium.launch(executable_path=os.environ.get("CHROMIUM") or None, args=["--no-sandbox"])
+        pg = b.new_page(viewport={"width": W, "height": H}, device_scale_factor=1)
+        for nome, html in PECAS.items():
+            pg.set_content(html)
+            pg.evaluate("document.fonts.ready")
+            pg.wait_for_function("document.fonts.status==='loaded'")
+            pg.wait_for_timeout(600)
+            pg.screenshot(path=f"{OUT}/{nome}.png")
+            pg.pdf(path=f"{OUT}/{nome}.pdf", width=f"{W}px", height=f"{H}px", print_background=True, page_ranges="1")
+            print("ok", nome)
+        b.close()
