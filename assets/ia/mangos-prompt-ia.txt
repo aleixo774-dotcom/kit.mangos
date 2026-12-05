@@ -42,6 +42,7 @@ TEXTO
 - Português do Brasil, com acentuação correta. Confira todo texto que aparecer na peça, letra por letra.
 - Escrita: nomes de produtos e serviços com maiúscula em cada palavra, exceto de, do, da, dos, das, no, na, nos, nas, e, para, com, em, a, o (ex.: Saque do FGTS, Crédito Consignado, Empréstimo na Energia). Siglas em maiúsculo (FGTS, CLT, INSS).
 - Chamadas, frases e subtítulos em minúscula normal, só a primeira letra maiúscula (ex.: "Conheça as soluções que temos para você"). Nunca maiúscula em cada palavra em frases.
+- Chamadas para ação leves e diretas, de acordo com o tipo de post: posts de vitrine (apresentam várias soluções) usam "Confira nosso site" (com "link na bio"); posts de oferta específica usam "Chama a gente no WhatsApp". Evite chamadas formais como "Entre em contato" ou "Clique aqui".
 - Use somente os dados oficiais: mangosassessoria.com.br · (16) 3662-0186 · mangos@mangosassessoria.com.br · Rua Major Antônio Cândido, 170, Centro, Batatais/SP · segunda a sexta, 8h às 18h.
 - CNPJ 25.434.104/0001-35 e SUSEP nº 242160170: use apenas quando a peça exigir e copie exatamente.
 
@@ -69,6 +70,7 @@ Objetivo: [objetivo]. Público: [público]. Produto: [crédito, seguro, consórc
 Tom: humano, transparente, próximo, positivo, frases curtas, "você" em vez de "o cliente". Português do Brasil com acentuação correta.
 Slogan (se couber), exatamente: "você acredita, a gente realiza!"
 Não prometa aprovação garantida, taxas, prazos ou coberturas. Não invente números, depoimentos nem dados. Use apenas os contatos oficiais: mangosassessoria.com.br · (16) 3662-0186.
+Chamada para ação: "Confira nosso site" em posts de vitrine (com "link na bio") e "Chama a gente no WhatsApp" em posts de oferta específica; evite "Entre em contato".
 Escrita: nomes de produtos com maiúscula em cada palavra (exceto de, do, da, no, na, e, para, com); siglas em maiúsculo; frases em minúscula normal.
 Entregue 3 opções curtas e aponte qualquer informação que eu preciso confirmar.
 
@@ -91,6 +93,8 @@ CHECKLIST DE REVISÃO
     Leia palavra por palavra. A IA costuma errar acentos e letras.
 [ ] Nomes de produtos com maiúscula em cada palavra e frases em minúscula normal?
     Saque do FGTS, Crédito Consignado, Corretora de Seguros. Palavras pequenas (de, do, na, e, para) ficam minúsculas e siglas em maiúsculo.
+[ ] A chamada para ação é leve e segue o padrão?
+    "Confira nosso site" (vitrine) ou "Chama a gente no WhatsApp" (oferta). Sem "Entre em contato".
 [ ] O slogan está exatamente como "você acredita, a gente realiza!"?
     Sempre "você" minúsculo, mesmo no início de título ou imagem. Sem alterar palavras.
 [ ] Contatos, CNPJ e SUSEP estão iguais aos oficiais?
