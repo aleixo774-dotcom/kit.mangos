@@ -32,6 +32,8 @@ ESTILO
 
 TEXTO
 - Português do Brasil, com acentuação correta. Confira todo texto que aparecer na peça, letra por letra.
+- Escrita: nomes de produtos e serviços com maiúscula em cada palavra, exceto de, do, da, dos, das, no, na, nos, nas, e, para, com, em, a, o (ex.: Saque do FGTS, Crédito Consignado, Empréstimo na Energia). Siglas em maiúsculo (FGTS, CLT, INSS).
+- Chamadas, frases e subtítulos em minúscula normal, só a primeira letra maiúscula (ex.: "Conheça as soluções que temos para você"). Nunca maiúscula em cada palavra em frases.
 - Use somente os dados oficiais: mangosassessoria.com.br · (16) 3662-0186 · mangos@mangosassessoria.com.br · Rua Major Antônio Cândido, 170, Centro, Batatais/SP · segunda a sexta, 8h às 18h.
 - CNPJ 25.434.104/0001-35 e SUSEP nº 242160170: use apenas quando a peça exigir e copie exatamente.
 
@@ -53,6 +55,7 @@ Objetivo: [objetivo]. Público: [público]. Produto: [crédito, seguro, consórc
 Tom: humano, transparente, próximo, positivo, frases curtas, "você" em vez de "o cliente". Português do Brasil com acentuação correta.
 Slogan (se couber), exatamente: "você acredita, a gente realiza!"
 Não prometa aprovação garantida, taxas, prazos ou coberturas. Não invente números, depoimentos nem dados. Use apenas os contatos oficiais: mangosassessoria.com.br · (16) 3662-0186.
+Escrita: nomes de produtos com maiúscula em cada palavra (exceto de, do, da, no, na, e, para, com); siglas em maiúsculo; frases em minúscula normal.
 Entregue 3 opções curtas e aponte qualquer informação que eu preciso confirmar."""
 
 CHECKLIST = [
@@ -63,6 +66,7 @@ CHECKLIST = [
     ("O verde-limão está só em fundo escuro (ou no rosa, em logo grande)?", "Nunca em fundo branco ou claro."),
     ("O texto tem contraste suficiente?", "Normal 4,5:1; grande 3:1. Texto sobre verde é azul-escuro."),
     ("Todo texto da imagem está correto, sem letras trocadas?", "Leia palavra por palavra. A IA costuma errar acentos e letras."),
+    ("Nomes de produtos com maiúscula em cada palavra e frases em minúscula normal?", "Saque do FGTS, Crédito Consignado, Corretora de Seguros. Palavras pequenas (de, do, na, e, para) ficam minúsculas e siglas em maiúsculo."),
     ("O slogan está exatamente como \"você acredita, a gente realiza!\"?", "Sempre \"você\" minúsculo, mesmo no início de título ou imagem. Sem alterar palavras."),
     ("Contatos, CNPJ e SUSEP estão iguais aos oficiais?", "Se a IA \"completou\" algum número, apague e copie do kit."),
     ("Não há promessa de aprovação, taxa, prazo ou cobertura?", "Peças de crédito e seguro precisam de cuidado extra."),
@@ -100,7 +104,8 @@ TOKENS = {
         "Texto sobre verde-limão: azul-escuro #010146. Texto sobre azul ou rosa: branco.",
         "Contraste: texto normal 4,5:1; texto grande 3:1.",
         "Tamanho mínimo da logo: 90 px (digital) e 20 mm (impresso); abaixo disso usar o símbolo m·.",
-        "Respiro: área livre ao redor da logo igual ao diâmetro do ponto final."],
+        "Respiro: área livre ao redor da logo igual ao diâmetro do ponto final.",
+        "Escrita: nomes de produtos com maiúscula em cada palavra (exceto de, do, da, no, na, e, para, com); siglas em maiúsculo; frases, chamadas e subtítulos em minúscula normal; slogan sempre minúsculo."],
     "contato": {"telefone": "(16) 3662-0186", "email": "mangos@mangosassessoria.com.br",
                 "endereco": "Rua Major Antônio Cândido, 170, Centro, Batatais/SP, CEP 14300-055",
                 "horario": "Segunda a sexta, 8h às 18h (exceto feriados)",
