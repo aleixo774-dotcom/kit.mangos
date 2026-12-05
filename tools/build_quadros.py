@@ -159,13 +159,116 @@ def escada(n):
     return doc(AZUL, fundo, c)
 
 
+
+# ---------- peças para colaboradores (cultura, motivação, rotina) ----------
+TEMAS = {"azul": (AZUL, BRANCO, LIMA, True), "claro": ("#F5F5F5", AZUL, ROSA, False), "branco": (BRANCO, AZUL, ROSA, False),
+         "rosa": (ROSA, BRANCO, LIMA, True)}
+
+
+def texto(tema, titulo, fs=230, sub=None, cx=.95, cy=.14):
+    """cartaz tipográfico: logo no topo, frase grande embaixo. titulo aceita <br> e <b> (cor de destaque)."""
+    bg, tx, dest, escuro = TEMAS[tema]
+    titulo = titulo.replace("<b>", f'<span style="color:{dest}">').replace("</b>", "</span>")
+    sb = (f'<div class="p" style="font-size:54px;color:{"#E7E7F3" if escuro else "#4D4D6E"};margin-top:64px;max-width:1150px">{sub}</div>'
+          if sub else "")
+    c = f"""<div class="c" style="color:{tx}">{logo('branco' if escuro else 'azul')}<div style="flex:1"></div>
+  <div class="t" style="font-size:{fs}px">{titulo}</div>{sb}</div>"""
+    return doc(bg, aneis(escuro, cx, cy, acc=LIMA if escuro else ROSA), c)
+
+
+def jeito():
+    itens = [("Humano", "Olhamos para a pessoa, não só para o contrato."), ("Transparente", "Explicamos tudo antes de fechar."),
+             ("Próximo", "Presença no balcão, no telefone e no WhatsApp."), ("Positivo", "Foco na solução, sempre.")]
+    ln = "".join(
+        f'<div style="display:flex;align-items:center;gap:56px;padding:46px 0;border-top:3px solid #E4E4EC">'
+        f'<i style="width:60px;height:60px;border-radius:50%;background:{ROSA};flex:none"></i>'
+        f'<div><div class="t" style="font-size:132px">{n}.</div><div class="p" style="font-size:46px;color:#4D4D6E;margin-top:12px">{d}</div></div></div>'
+        for n, d in itens)
+    c = f"""<div class="c" style="color:{AZUL}">{logo('azul')}
+  <div class="p" style="font-size:54px;font-weight:700;color:{ROSA};margin-top:130px">O jeito Mangos de atender</div><div style="flex:1"></div>
+  <div style="border-bottom:3px solid #E4E4EC">{ln}</div></div>"""
+    return doc(BRANCO, aneis(False, .98, .10), c)
+
+
+def bora():
+    bol = ""
+    for x, y, d, cor, op in ((1180, 330, 300, LIMA, 1), (1000, 600, 150, BRANCO, 1), (1330, 700, 110, AZUL, 1),
+                             (1220, 90, 120, BRANCO, 1), (880, 270, 70, AZUL, 1)):
+        bol += f'<div style="position:absolute;left:{x}px;top:{y}px;width:{d}px;height:{d}px;border-radius:50%;background:{cor};opacity:{op}"></div>'
+    c = f"""<div class="c" style="color:{BRANCO}">{logo('branco')}<div style="flex:1"></div>
+  <div class="t" style="font-size:400px">Bora</div><div class="t" style="font-size:232px;color:{LIMA}">realizar!</div></div>"""
+    return doc(ROSA, aneis(True, .0, .62, acc=LIMA) + bol, c)
+
+
+def passos():
+    itens = ["Quem?", "O quê?", "Até quando?"]
+    ln = "".join(
+        f'<div style="display:flex;align-items:center;gap:56px;padding:56px 0;border-top:3px solid #E4E4EC">'
+        f'<i style="width:64px;height:64px;border-radius:50%;background:{ROSA};flex:none"></i><div class="t" style="font-size:170px">{t}</div></div>'
+        for t in itens)
+    c = f"""<div class="c" style="color:{AZUL}">{logo('azul')}
+  <div class="t" style="font-size:150px;margin-top:150px">Reunião boa<br>termina com<br><span style="color:{ROSA}">próximo passo.</span></div><div style="flex:1"></div>
+  <div style="border-bottom:3px solid #E4E4EC">{ln}</div></div>"""
+    return doc(BRANCO, aneis(False, .98, .55), c)
+
+
+def cafe2():
+    x = f"""<svg viewBox="0 0 400 400" width="900" height="900" style="position:absolute;left:350px;top:330px">
+      <path d="M90 150h200v90a100 100 0 0 1-200 0z" fill="{ROSA}"/>
+      <path d="M290 175a46 46 0 0 1 0 92" fill="none" stroke="{ROSA}" stroke-width="24" stroke-linecap="round"/>
+      <rect x="55" y="348" width="270" height="22" rx="11" fill="{AZUL}"/>
+      <circle cx="150" cy="104" r="15" fill="{AZUL}"/><circle cx="195" cy="64" r="11" fill="{AZUL}"/><circle cx="240" cy="98" r="13" fill="{AZUL}"/>
+      <circle cx="200" cy="30" r="7" fill="{AZUL}"/></svg>"""
+    c = f"""<div class="c" style="color:{AZUL}">{logo('azul')}{x}<div style="flex:1"></div>
+  <div class="t" style="font-size:190px">Pausa boa<br>é pausa com<br><span style="color:{ROSA}">gente boa.</span></div></div>"""
+    return doc("#F5F5F5", aneis(False, .96, .12), c)
+
+
+def ti2(tema, linhas, sub):
+    bg, tx, dest, escuro = TEMAS[tema]
+    card = CARTAO if escuro else BRANCO
+    pts = (ROSA, LIMA, BRANCO) if escuro else (ROSA, AZUL, "#E4E4EC")
+    linhas = linhas.replace("<b>", f'<span style="color:{dest}">').replace("</b>", "</span>")
+    sombra = "0 30px 70px rgba(0,0,0,.3)" if escuro else "0 30px 70px rgba(1,1,70,.12)"
+    c = f"""<div class="c" style="color:{tx}">{logo('branco' if escuro else 'azul')}<div style="flex:1"></div>
+  <div style="background:{card};border-radius:70px;padding:60px 80px 90px;box-shadow:{sombra}">
+    <div style="display:flex;gap:26px;margin-bottom:80px">{''.join(f'<i style="width:44px;height:44px;border-radius:50%;background:{c}"></i>' for c in pts)}</div>
+    <div class="t" style="font-size:156px">{linhas}</div></div>
+  <div class="p" style="font-size:50px;color:{'#AEB0CF' if escuro else '#4D4D6E'};margin-top:60px;max-width:1100px">{sub}</div></div>"""
+    return doc(bg, aneis(escuro, .95, .10, acc=LIMA if escuro else ROSA), c)
+
+
+def _escada(n):
+    return escada(n)
+
+
 PECAS = {
-    "01-slogan-claro": slogan(False), "02-slogan-azul": slogan(True), "03-produtos": produtos(),
-    "04-vendas": vendas(), "05-reuniao": reuniao(), "06-cafe": cafe(), "07-ti": ti(), "08-obrigado": obrigado(),
-    "09-escada-1": escada(1), "10-escada-2": escada(2), "11-escada-3": escada(3),
+    # corredores
+    "corredor-1-slogan-claro": slogan(False), "corredor-2-slogan-azul": slogan(True),
+    "corredor-3-ninguem-realiza-sozinho": texto("azul", "Aqui, ninguém<br>realiza<br><b>sozinho.</b>", 230, "Cada conquista é do time inteiro."),
+    "corredor-4-jeito-mangos": jeito(),
+    "corredor-5-bora-realizar": bora(),
+    "corredor-6-obrigado-time": texto("claro", "Obrigado,<br><b>time.</b>", 250, "Todo atendimento bem feito começa em alguém daqui."),
+    # sala de vendas
+    "vendas-1-sonho-de-alguem": texto("azul", "Hoje é dia<br>de realizar<br>o <b>sonho de<br>alguém.</b>", 190),
+    "vendas-2-plano-de-alguem": texto("branco", "Não é só<br>crédito.<br>É o <b>plano<br>de alguém.</b>", 230),
+    "vendas-3-escute-primeiro": vendas(),
+    # café
+    "cafe-1-primeiro-o-cafe": cafe(), "cafe-2-pausa-boa": cafe2(),
+    # reunião
+    "reuniao-1-ideia-decisao": texto("claro", "Toda ideia<br>tem vez.<br>Toda decisão<br><b>tem dono.</b>", 200),
+    "reuniao-2-proximo-passo": passos(),
+    # TI
+    "ti-1-se-funciona": ti2("azul", "Se tudo<br>funciona,<br><b>tem TI<br>por trás.</b>", "Obrigado por cuidar do que ninguém vê."),
+    "ti-2-quem-cuida": ti2("claro", "Quem cuida<br>do sistema<br><b>cuida do<br>cliente.</b>", "Por trás de cada atendimento tem tecnologia funcionando, e gente cuidando."),
+    # escadas (3 em sequência)
+    "escada-1": escada(1), "escada-2": escada(2), "escada-3": escada(3),
 }
 
 if __name__ == "__main__":
+    import glob
+    for f in glob.glob(f"{OUT}/quadro-*") + glob.glob(f"{OUT}/_visao-geral.png"):
+        os.remove(f)
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path=os.environ.get("CHROMIUM") or None, args=["--no-sandbox"])
         pg = b.new_page(viewport={"width": W, "height": H}, device_scale_factor=1)
@@ -176,3 +279,9 @@ if __name__ == "__main__":
             pg.pdf(path=f"{OUT}/quadro-{nome}.pdf", width=f"{W}px", height=f"{H}px", print_background=True, page_ranges="1")
             print("ok", nome)
         b.close()
+    from PIL import Image
+    fs = sorted(glob.glob(f"{OUT}/quadro-*.png")); S = (320, 453); cols = 6; rows = (len(fs)+cols-1)//cols
+    c = Image.new("RGB", (cols*(S[0]+16)+16, rows*(S[1]+16)+16), "#E4E4EC")
+    for i, f in enumerate(fs):
+        c.paste(Image.open(f).convert("RGB").resize(S), (16+(i % cols)*(S[0]+16), 16+(i//cols)*(S[1]+16)))
+    c.save(f"{OUT}/_visao-geral.png")
